@@ -15,11 +15,15 @@ import { useT } from '@/i18n/provider';
 const NAV_ITEMS = [
   { href: '/dashboard', labelKey: 'nav.overview', exact: true },
   { href: '/dashboard/agents', labelKey: 'nav.agents' },
+  { href: '/dashboard/executions', labelKey: 'nav.executions' },
+  { href: '/dashboard/catalog', labelKey: 'nav.catalog' },
   { href: '/dashboard/business-instructions', labelKey: 'nav.businessInstructions' },
   { href: '/dashboard/skills', labelKey: 'nav.skills' },
   { href: '/dashboard/tools', labelKey: 'nav.tools' },
+  { href: '/dashboard/sandbox', labelKey: 'nav.whatsapp' },
   { href: '/dashboard/api-keys', labelKey: 'nav.apiKeys' },
   { href: '/dashboard/activity', labelKey: 'nav.activity' },
+  { href: '/dashboard/settings', labelKey: 'nav.settings' },
   { href: '/dashboard/quickstart', labelKey: 'nav.quickstart' },
 ];
 

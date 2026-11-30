@@ -15,8 +15,9 @@ import AgentChannelsForm from '@/components/agent-channels-form';
 import AgentStatusControl from '@/components/agent-status-control';
 import { useAgentAccess } from '@/lib/agent-role';
 import { useT } from '@/i18n/provider';
+import { AgentPlayground } from '@/components/agent-playground';
 
-const TABS = ['General', 'Configuration', 'Skills', 'Tools', 'Channels', 'Memory'] as const;
+const TABS = ['General', 'Configuration', 'Skills', 'Tools', 'Channels', 'Memory', 'Playground'] as const;
 type Tab = (typeof TABS)[number];
 
 const STATUS_STYLES: Record<string, string> = {
@@ -200,6 +201,8 @@ export default function AgentDetailPage() {
             {tab === 'Memory' && (
               <AgentMemoryForm agent={agent} onSaved={setAgent} />
             )}
+
+            {tab === 'Playground' && <AgentPlayground agentId={agent.id} />}
           </div>
         </>
       )}
