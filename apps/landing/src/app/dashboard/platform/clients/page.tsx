@@ -15,6 +15,7 @@ import {
   type PlatformClientsOverview,
 } from '@/lib/platform';
 import { useT } from '@/i18n/provider';
+import { PlatformBudgetEditor } from '@/components/platform-budget-editor';
 
 /**
  * Orden #47 · Panel interno del dueño (v1, SOLO LECTURA).
@@ -164,6 +165,7 @@ function Detail({ row }: { row: PlatformClientRow }) {
         </div>
       ))}
       <StepsGrid row={row} />
+      <PlatformBudgetEditor organizationId={row.organizationId} />
     </div>
   );
 }

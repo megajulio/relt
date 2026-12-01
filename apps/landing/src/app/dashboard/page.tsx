@@ -1,9 +1,11 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useDashboardAuth } from '@/components/dashboard/DashboardAuthProvider';
 import Link from 'next/link';
 import { SandboxStatusCard } from '@/components/dashboard/SandboxStatusCard';
 import { useSandboxConnection } from '@/lib/use-sandbox-connection';
+import { getOnboardingStatus, type OnboardingStatus } from '@/lib/onboarding';
 import { useT } from '@/i18n/provider';
 
 export default function DashboardOverviewPage() {
@@ -19,28 +21,38 @@ export default function DashboardOverviewPage() {
 
   const sandboxConnected = sandboxConnection?.state === 'connected';
 
-  // Orden #62 · ANEXO-62-A (D3): el texto sale del catálogo aunque la lista esté
-  // declarada dentro del componente.
-  const checklist = [
-    { label: t('dashboard.overview.create-your-account'), done: true },
-    {
-      label: t('dashboard.overview.activate-your-sandbox'),
-      done: sandboxConnected,
-      cta: sandboxConnected
-        ? undefined
-        : { href: '/dashboard/sandbox', label: t('dashboard.overview.view-status') },
-    },
-    {
-      label: t('dashboard.overview.create-your-first-agent'),
-      done: false,
-      cta: { href: '/dashboard/agents', label: t('dashboard.overview.create-agent') },
-    },
-    {
-      label: t('dashboard.overview.send-your-first-message'),
-      done: false,
-      cta: { href: '/dashboard/quickstart', label: t('dashboard.overview.quickstart') },
-    },
-  ];
+  // ORDEN-78 · P5: la lista sale de `GET /control/v1/onboarding/status`.
+  const [onboarding, setOnboarding] = useState<OnboardingStatus | null>(null);
+  useEffect(() => {
+    getOnboardingStatus()
+      .then(setOnboarding)
+      .catch(() => setOnboarding(null));
+  }, []);
+
+  const stepLabelKey: Record<string, string> = {
+    agent: 'onboarding.step_agent',
+    catalog: 'onboarding.step_catalog',
+    tested: 'onboarding.step_tested',
+    view_execution: 'onboarding.step_view_execution',
+    whatsapp: 'onboarding.step_whatsapp',
+  };
+  const stepHref: Record<string, string> = {
+    agent: '/dashboard/agents',
+    catalog: '/dashboard/catalog',
+    tested: '/dashboard/agents',
+    view_execution: onboarding?.last_execution_id
+      ? `/dashboard/executions/${onboarding.last_execution_id}`
+      : '/dashboard/executions',
+    whatsapp: '/dashboard/sandbox',
+  };
+
+  const checklist = (onboarding?.steps ?? []).map((step) => ({
+    label: t(stepLabelKey[step.key] ?? step.label_key),
+    done: step.done,
+    cta: step.done
+      ? undefined
+      : { href: stepHref[step.key] ?? '/dashboard', label: t('dashboard.overview.open') },
+  }));
 
   return (
     <div className="max-w-3xl space-y-8">
