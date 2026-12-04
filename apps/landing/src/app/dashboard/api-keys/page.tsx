@@ -8,6 +8,8 @@ import {
   type ApiKey,
   type CreateApiKeyResponse,
 } from '@/lib/api-keys';
+import { useDashboardAuth } from '@/components/dashboard/DashboardAuthProvider';
+import { EmailVerificationNotice } from '@/components/dashboard/EmailVerificationNotice';
 import { useT } from '@/i18n/provider';
 
 type ViewState =
@@ -31,9 +33,11 @@ function formatDate(iso: string | null): string {
 
 export default function ApiKeysPage() {
   const t = useT();
+  const { data } = useDashboardAuth();
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [blocked, setBlocked] = useState(false);
   const [view, setView] = useState<ViewState>({ kind: 'list' });
   const [name, setName] = useState('');
 
@@ -62,7 +66,12 @@ export default function ApiKeysPage() {
       setView({ kind: 'reveal', response });
       setName('');
     } catch (err: any) {
-      setError(err.message || 'Error creating API key');
+      // ORDEN-79 · A-4: crear una key exige el correo verificado.
+      if (err?.code === 'email_not_verified') {
+        setBlocked(true);
+        return;
+      }
+      setError(err.message || t('auth.generic_error'));
     }
   }
 
@@ -188,6 +197,13 @@ export default function ApiKeysPage() {
       {error && (
         <div className="bg-red-500/10 border border-red-500/50 rounded-lg p-4 mb-6 text-red-400 text-sm">
           {error}
+        </div>
+      )}
+
+      {/* ORDEN-79 · C8 (A-4): crear claves exige el correo verificado. */}
+      {(data?.user?.emailVerified === false || blocked) && (
+        <div className="mb-6">
+          <EmailVerificationNotice blocked />
         </div>
       )}
 

@@ -28,6 +28,26 @@ export function isModelErrorField(value: unknown): value is ModelErrorField {
   return typeof value === 'string' && (MODEL_ERROR_FIELDS as readonly string[]).includes(value);
 }
 
+/**
+ * ORDEN-79 · ANEXO-79-E (E-2.1) — el codigo de maquina.
+ *
+ * Los errores de `/auth` son RFC 7807 (`problem()` en `auth.route.ts:22-37`) y
+ * NO traen `code`: el codigo va en el ultimo segmento de `type`. Sin esto,
+ * `err.code === 'email_not_verified'` seria falso para esos errores.
+ */
+function machineCode(error: ApiError): string | undefined {
+  if (typeof error.code === 'string') {
+    return error.code;
+  }
+  if (typeof error.type === 'string' && error.type.startsWith('http')) {
+    const last = error.type.split('/').pop();
+    if (last) {
+      return last.replace(/-/g, '_');
+    }
+  }
+  return undefined;
+}
+
 async function request<T>(
   path: string,
   options: RequestInit = {}
@@ -54,8 +74,9 @@ async function request<T>(
     ) as Error & { status?: number; code?: string; field?: ModelErrorField; meta?: { agents?: number } };
 
     requestError.status = response.status;
-    if (typeof error.code === 'string') {
-      requestError.code = error.code;
+    const code = machineCode(error);
+    if (code) {
+      requestError.code = code;
     }
     if (isModelErrorField(error.field)) {
       requestError.field = error.field;

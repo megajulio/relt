@@ -4,15 +4,17 @@ import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { register } from '@/lib/auth';
-import { useT } from '@/i18n/provider';
+import { Turnstile } from '@/components/turnstile';
+import { useI18n } from '@/i18n/provider';
 
 export default function RegisterPage() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [organizationName, setOrganizationName] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -22,10 +24,25 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      await register(email, password, name, organizationName);
+      await register(
+        email,
+        password,
+        name,
+        organizationName,
+        turnstileToken ?? undefined,
+        locale,
+      );
       router.push('/dashboard');
     } catch (err: any) {
-      setError(err.message || 'Error al registrarse');
+      if (err?.code === 'email_domain_not_allowed') {
+        setError(t('auth.email_domain_not_allowed'));
+      } else if (err?.code === 'captcha_failed' || err?.code === 'captcha_unavailable') {
+        setError(t('auth.captcha_failed'));
+      } else if (err?.code === 'password_too_long') {
+        setError(t('auth.password_too_long'));
+      } else {
+        setError(err.message || t('auth.generic_error'));
+      }
     } finally {
       setLoading(false);
     }
@@ -113,6 +130,8 @@ export default function RegisterPage() {
               />
             </div>
           </div>
+
+          <Turnstile action="register" onToken={setTurnstileToken} />
 
           <button
             type="submit"

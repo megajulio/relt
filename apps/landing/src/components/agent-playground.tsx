@@ -8,6 +8,8 @@ import {
   sendPlaygroundMessage,
   type PlaygroundMessage,
 } from '@/lib/playground';
+import { useDashboardAuth } from '@/components/dashboard/DashboardAuthProvider';
+import { EmailVerificationNotice } from '@/components/dashboard/EmailVerificationNotice';
 import { useT } from '@/i18n/provider';
 
 const POLL_MS = 1500;
@@ -20,12 +22,15 @@ const MAX_WAIT_MS = 60000;
  */
 export function AgentPlayground({ agentId }: { agentId: string }) {
   const t = useT();
+  const { data: authData } = useDashboardAuth();
   const [messages, setMessages] = useState<PlaygroundMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** ORDEN-79 · A-4: el chat de prueba exige el correo verificado. */
+  const [blocked, setBlocked] = useState(false);
   const mounted = useRef(true);
 
   const refresh = useCallback(async (): Promise<PlaygroundMessage[]> => {
@@ -84,7 +89,11 @@ export function AgentPlayground({ agentId }: { agentId: string }) {
       setSending(false);
       await waitForReply(before);
     } catch (err) {
-      setError((err as Error).message);
+      if ((err as Error & { code?: string }).code === 'email_not_verified') {
+        setBlocked(true);
+      } else {
+        setError((err as Error).message);
+      }
       setSending(false);
     }
   }
@@ -112,6 +121,11 @@ export function AgentPlayground({ agentId }: { agentId: string }) {
         </button>
       </div>
       <p className="text-xs text-gray-500">{t('playground.memory_note')}</p>
+
+      {/* ORDEN-79 · C8 (A-4): el chat de prueba exige el correo verificado. */}
+      {(authData?.user?.emailVerified === false || blocked) && (
+        <EmailVerificationNotice blocked />
+      )}
 
       <div className="max-h-96 space-y-2 overflow-y-auto rounded-xl border border-gray-800 bg-gray-950 p-4">
         {loading ? (

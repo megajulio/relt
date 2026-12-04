@@ -4,13 +4,15 @@ import { useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { login } from '@/lib/auth';
-import { useT } from '@/i18n/provider';
+import { Turnstile } from '@/components/turnstile';
+import { useI18n } from '@/i18n/provider';
 
 export default function LoginPage() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -20,10 +22,14 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      await login(email, password);
+      await login(email, password, turnstileToken ?? undefined, locale);
       router.push('/dashboard');
     } catch (err: any) {
-      setError(err.message || 'Error al iniciar sesión');
+      if (err?.code === 'captcha_failed' || err?.code === 'captcha_unavailable') {
+        setError(t('auth.captcha_failed'));
+      } else {
+        setError(err.message || t('auth.generic_error'));
+      }
     } finally {
       setLoading(false);
     }
@@ -81,6 +87,8 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <Turnstile action="login" onToken={setTurnstileToken} />
+
           <button
             type="submit"
             disabled={loading}
@@ -88,6 +96,16 @@ export default function LoginPage() {
           >
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
+
+          <p className="text-center text-sm">
+            <Link
+              href="/forgot-password"
+              className="text-blue-500 hover:text-blue-400"
+              data-testid="login-forgot-password"
+            >
+              {t('auth.forgot_link')}
+            </Link>
+          </p>
         </form>
       </div>
     </div>
