@@ -9,6 +9,9 @@ WORKDIR /app
 FROM base AS builder
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
+RUN test -n "$NEXT_PUBLIC_TURNSTILE_SITE_KEY" || (echo "falta NEXT_PUBLIC_TURNSTILE_SITE_KEY" >&2; exit 1)
 RUN corepack enable && corepack prepare pnpm@9.7.0 --activate
 
 # Copiar todo (el .dockerignore excluye node_modules/.next/.git)
