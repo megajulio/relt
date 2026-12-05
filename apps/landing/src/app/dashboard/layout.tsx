@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { DashboardAuthProvider } from '@/components/dashboard/DashboardAuthProvider';
+import { EmailVerificationNotice } from '@/components/dashboard/EmailVerificationNotice';
 import { isPlatformAdmin } from '@/lib/platform';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useT } from '@/i18n/provider';
@@ -151,6 +152,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </button>
           </div>
         </header>
+
+        {/* ORDEN-79 · C8 (A-8): el aviso «Verifica tu correo» va entre </header> y
+            <main>, y sale de `emailVerified` de /auth/me (E-2.4). */}
+        {user.emailVerified === false && (
+          <div className="px-8 pt-6">
+            <EmailVerificationNotice />
+          </div>
+        )}
 
         <main className="flex-1 p-8">{children}</main>
       </div>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useDashboardAuth } from '@/components/dashboard/DashboardAuthProvider';
+import { EmailVerificationNotice } from '@/components/dashboard/EmailVerificationNotice';
 import { ChannelWithoutAgentNotice } from '@/components/dashboard/ChannelWithoutAgentNotice';
 import { useSandboxQR } from '@/lib/use-sandbox-qr';
 import { useSandboxConnection } from '@/lib/use-sandbox-connection';
@@ -21,7 +22,7 @@ export default function SandboxPage() {
 
   const orgId = authData.organizations[0]?.id;
 
-  const { data, loading, error, forbidden, refresh } = useSandboxQR(
+  const { data, loading, error, forbidden, emailNotVerified, refresh } = useSandboxQR(
     orgId,
     !access.readOnly,
   );
@@ -69,6 +70,12 @@ export default function SandboxPage() {
           </p>
         </div>
       </div>
+
+      {/* ORDEN-79 · C8 (A-4): sin el correo verificado no se conecta WhatsApp; se
+          explica con el mismo aviso y el mismo botón, no con un error genérico. */}
+      {(authData.user.emailVerified === false || emailNotVerified) && (
+        <EmailVerificationNotice blocked />
+      )}
 
       <div className="bg-gray-900 border border-gray-800 rounded-xl p-6">
         {/* A-6 (#69): el aviso del rol, y nada de QR ni de sus botones. */}

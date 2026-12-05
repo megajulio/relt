@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useDashboardAuth } from '@/components/dashboard/DashboardAuthProvider';
 import {
   formatMicros,
@@ -9,7 +9,10 @@ import {
   patchOrgBudget,
   type OrgBudget,
 } from '@/lib/budget';
+import { changePassword, getMe } from '@/lib/auth';
 import { useT } from '@/i18n/provider';
+
+type PasswordState = 'idle' | 'saved' | 'wrong' | 'too_long' | 'mismatch' | 'session' | 'error';
 
 export default function SettingsPage() {
   const t = useT();
@@ -23,6 +26,49 @@ export default function SettingsPage() {
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [repeatPassword, setRepeatPassword] = useState('');
+  const [passwordSaving, setPasswordSaving] = useState(false);
+  const [passwordState, setPasswordState] = useState<PasswordState>('idle');
+
+  /**
+   * ORDEN-79 · C4 y ANEXO-79-E (E-2.3): después del cambio el backend deja una
+   * sesión NUEVA en la cookie. La siguiente petición (`GET /auth/me`) tiene que
+   * seguir valiendo: si diera 401, el panel lo dice en vez de fingir el cambio.
+   */
+  async function savePassword(e: FormEvent) {
+    e.preventDefault();
+    if (newPassword !== repeatPassword) {
+      setPasswordState('mismatch');
+      return;
+    }
+    setPasswordSaving(true);
+    setPasswordState('idle');
+    try {
+      await changePassword(currentPassword, newPassword);
+      await getMe();
+      setPasswordState('saved');
+      setCurrentPassword('');
+      setNewPassword('');
+      setRepeatPassword('');
+    } catch (err) {
+      const code = (err as Error & { code?: string }).code;
+      const status = (err as Error & { status?: number }).status;
+      if (code === 'password_too_long') {
+        setPasswordState('too_long');
+      } else if (code === 'invalid_credentials') {
+        setPasswordState('wrong');
+      } else if (status === 401) {
+        setPasswordState('session');
+      } else {
+        setPasswordState('error');
+      }
+    } finally {
+      setPasswordSaving(false);
+    }
+  }
 
   useEffect(() => {
     getOrgBudget()
@@ -144,6 +190,83 @@ export default function SettingsPage() {
         ) : (
           <p className="mt-2 text-sm text-gray-500">{t('budget.read_only')}</p>
         )}
+      </div>
+
+      {/* ORDEN-79 · C8: «Cambiar contraseña» en la configuración de la cuenta. */}
+      <div className="rounded-xl border border-gray-800 bg-gray-900 p-6" data-testid="change-password">
+        <h2 className="text-lg font-semibold text-white">{t('auth.change_password_title')}</h2>
+        <p className="mt-1 text-sm text-gray-500">{t('auth.change_password_help')}</p>
+        <form onSubmit={savePassword} className="mt-4 space-y-3">
+          <div>
+            <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-300 mb-1">
+              {t('auth.current_password')}
+            </label>
+            <input
+              id="currentPassword"
+              type="password"
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              className="w-full rounded-lg border border-gray-800 bg-gray-950 px-3 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label htmlFor="newPassword" className="block text-sm font-medium text-gray-300 mb-1">
+              {t('auth.new_password')}
+            </label>
+            <input
+              id="newPassword"
+              type="password"
+              required
+              minLength={8}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder={t('register.at-least-8-characters')}
+              className="w-full rounded-lg border border-gray-800 bg-gray-950 px-3 py-2 text-sm text-white"
+            />
+          </div>
+          <div>
+            <label htmlFor="repeatPassword" className="block text-sm font-medium text-gray-300 mb-1">
+              {t('auth.repeat_password')}
+            </label>
+            <input
+              id="repeatPassword"
+              type="password"
+              required
+              minLength={8}
+              value={repeatPassword}
+              onChange={(e) => setRepeatPassword(e.target.value)}
+              className="w-full rounded-lg border border-gray-800 bg-gray-950 px-3 py-2 text-sm text-white"
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="submit"
+              disabled={passwordSaving}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            >
+              {passwordSaving ? t('auth.change_password_saving') : t('auth.change_password_save')}
+            </button>
+            {passwordState === 'saved' && (
+              <span className="text-sm text-green-400" data-testid="change-password-saved">
+                {t('auth.change_password_saved')}
+              </span>
+            )}
+            {passwordState !== 'idle' && passwordState !== 'saved' && (
+              <span className="text-sm text-red-400" data-testid="change-password-error">
+                {passwordState === 'wrong'
+                  ? t('auth.current_password_wrong')
+                  : passwordState === 'too_long'
+                    ? t('auth.password_too_long')
+                    : passwordState === 'mismatch'
+                      ? t('auth.password_mismatch')
+                      : passwordState === 'session'
+                        ? t('auth.session_invalid')
+                        : t('auth.generic_error')}
+              </span>
+            )}
+          </div>
+        </form>
       </div>
     </div>
   );

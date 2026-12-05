@@ -26,6 +26,11 @@ interface UseSandboxQRResult {
    * La página muestra el aviso del rol (no el error genérico) y NO reintenta.
    */
   forbidden: boolean;
+  /**
+   * ORDEN-79 · A-4: el backend respondió **403** `email_not_verified`. La página
+   * muestra el aviso «Verifica tu correo», no el error genérico.
+   */
+  emailNotVerified: boolean;
   refresh: () => Promise<void>;
 }
 
@@ -41,6 +46,7 @@ export function useSandboxQR(
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
+  const [emailNotVerified, setEmailNotVerified] = useState(false);
 
   const fetchQR = useCallback(
     async (showLoading = true) => {
@@ -56,6 +62,7 @@ export function useSandboxQR(
 
         setError(null);
         setForbidden(false);
+        setEmailNotVerified(false);
 
         const result = await api.request<SandboxQR>(
           '/control/v1/sandbox/qr',
@@ -81,9 +88,14 @@ export function useSandboxQR(
         }
 
         // A-6 (#69): un 403 de la guarda de rol no es un error de carga.
+        // ORDEN-79 · A-4: un 403 `email_not_verified` tampoco: se explica.
         if (status === 403) {
           setData(null);
           setError(null);
+          if ((err as Error & { code?: string }).code === 'email_not_verified') {
+            setEmailNotVerified(true);
+            return;
+          }
           setForbidden(true);
           return;
         }
@@ -123,6 +135,7 @@ export function useSandboxQR(
     loading,
     error,
     forbidden,
+    emailNotVerified,
     refresh: () => fetchQR(true),
   };
 }
