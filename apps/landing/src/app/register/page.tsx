@@ -1,15 +1,16 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useRef, useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { register } from '@/lib/auth';
-import { Turnstile } from '@/components/turnstile';
+import { Turnstile, type TurnstileHandle } from '@/components/turnstile';
 import { useI18n } from '@/i18n/provider';
 
 export default function RegisterPage() {
   const { t, locale } = useI18n();
   const router = useRouter();
+  const turnstile = useRef<TurnstileHandle>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -34,6 +35,9 @@ export default function RegisterPage() {
       );
       router.push('/dashboard');
     } catch (err: any) {
+      // ANEXO-83-F3 — el envío no terminó en éxito: el token ya está gastado.
+      setTurnstileToken(null);
+      turnstile.current?.reset();
       if (err?.code === 'email_domain_not_allowed') {
         setError(t('auth.email_domain_not_allowed'));
       } else if (err?.code === 'captcha_failed' || err?.code === 'captcha_unavailable') {
@@ -131,7 +135,7 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <Turnstile action="register" onToken={setTurnstileToken} />
+          <Turnstile ref={turnstile} action="register" onToken={setTurnstileToken} />
 
           <button
             type="submit"

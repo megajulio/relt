@@ -1,15 +1,16 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useRef, useState, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { login } from '@/lib/auth';
-import { Turnstile } from '@/components/turnstile';
+import { Turnstile, type TurnstileHandle } from '@/components/turnstile';
 import { useI18n } from '@/i18n/provider';
 
 export default function LoginPage() {
   const { t, locale } = useI18n();
   const router = useRouter();
+  const turnstile = useRef<TurnstileHandle>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -25,6 +26,9 @@ export default function LoginPage() {
       await login(email, password, turnstileToken ?? undefined, locale);
       router.push('/dashboard');
     } catch (err: any) {
+      // ANEXO-83-F3 — el envío no terminó en éxito: el token ya está gastado.
+      setTurnstileToken(null);
+      turnstile.current?.reset();
       if (err?.code === 'captcha_failed' || err?.code === 'captcha_unavailable') {
         setError(t('auth.captcha_failed'));
       } else {
@@ -87,7 +91,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <Turnstile action="login" onToken={setTurnstileToken} />
+          <Turnstile ref={turnstile} action="login" onToken={setTurnstileToken} />
 
           <button
             type="submit"

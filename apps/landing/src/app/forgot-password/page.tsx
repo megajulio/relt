@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { forgotPassword } from '@/lib/auth';
-import { Turnstile } from '@/components/turnstile';
+import { Turnstile, type TurnstileHandle } from '@/components/turnstile';
 import { useI18n } from '@/i18n/provider';
 
 /**
@@ -15,6 +15,7 @@ import { useI18n } from '@/i18n/provider';
  */
 export default function ForgotPasswordPage() {
   const { t, locale } = useI18n();
+  const turnstile = useRef<TurnstileHandle>(null);
   const [email, setEmail] = useState('');
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [accepted, setAccepted] = useState(false);
@@ -29,6 +30,9 @@ export default function ForgotPasswordPage() {
       await forgotPassword(email, turnstileToken ?? undefined, locale);
       setAccepted(true);
     } catch (err) {
+      // ANEXO-83-F3 — el envío no terminó en éxito: el token ya está gastado.
+      setTurnstileToken(null);
+      turnstile.current?.reset();
       const code = (err as Error & { code?: string }).code;
       if (code === 'captcha_failed' || code === 'captcha_unavailable') {
         setError(t('auth.captcha_failed'));
@@ -82,7 +86,7 @@ export default function ForgotPasswordPage() {
               />
             </div>
 
-            <Turnstile action="forgot" onToken={setTurnstileToken} />
+            <Turnstile ref={turnstile} action="forgot" onToken={setTurnstileToken} />
 
             <button
               type="submit"

@@ -1,7 +1,14 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from 'react';
 
 /**
  * ORDEN-79 · C7 y ANEXO-79-E (E-2.2) — Turnstile SIN paquete nuevo.
@@ -19,9 +26,18 @@ export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? 
 
 export type TurnstileAction = 'register' | 'login' | 'forgot';
 
+/**
+ * ANEXO-83-F3 — el asa que usan las páginas después de un envío que no terminó
+ * en éxito: el token que mandaron ya está gastado y hay que pedir otro.
+ */
+export interface TurnstileHandle {
+  reset: () => void;
+}
+
 interface TurnstileApi {
   render(container: HTMLElement, options: Record<string, unknown>): string;
   remove(widgetId: string): void;
+  reset?(widgetId: string): void;
 }
 
 declare global {
@@ -33,13 +49,30 @@ declare global {
 export function Turnstile({
   action,
   onToken,
+  ref,
 }: {
   action: TurnstileAction;
   onToken: (token: string | null) => void;
+  ref?: Ref<TurnstileHandle>;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
+
+  /**
+   * ANEXO-83-F3 — los tokens sirven UNA sola vez. `turnstile.reset(widgetId)`
+   * vuelve a correr el desafío y entrega OTRO token por el callback, sin
+   * recargar la página. Es la vía que documenta Cloudflare.
+   */
+  const pedirTokenNuevo = useCallback(() => {
+    const api = window.turnstile;
+    if (!api || !widgetId.current) {
+      return;
+    }
+    api.reset?.(widgetId.current);
+  }, []);
+
+  useImperativeHandle(ref, () => ({ reset: pedirTokenNuevo }), [pedirTokenNuevo]);
 
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !ready) {
@@ -54,8 +87,15 @@ export function Turnstile({
       sitekey: TURNSTILE_SITE_KEY,
       action,
       callback: (token: string) => onToken(token),
-      'error-callback': () => onToken(null),
-      'expired-callback': () => onToken(null),
+      // El token venció o el widget dio error: se descarta y se pide otro.
+      'error-callback': () => {
+        onToken(null);
+        pedirTokenNuevo();
+      },
+      'expired-callback': () => {
+        onToken(null);
+        pedirTokenNuevo();
+      },
     });
 
     return () => {
@@ -64,7 +104,7 @@ export function Turnstile({
         widgetId.current = null;
       }
     };
-  }, [action, onToken, ready]);
+  }, [action, onToken, pedirTokenNuevo, ready]);
 
   if (!TURNSTILE_SITE_KEY) {
     return null;
