@@ -72,10 +72,12 @@ export function Turnstile({
 
   return (
     <>
+      {/* ANEXO-83-F2: en un remontaje con el script ya cargado, `next` llama `onReady`, no `onLoad` (script.js:202-210). */}
       <Script
         src={TURNSTILE_SCRIPT_SRC}
         strategy="afterInteractive"
         onLoad={() => setReady(true)}
+        onReady={() => setReady(true)}
       />
       <div
         ref={container}
