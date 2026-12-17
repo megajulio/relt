@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+/**
+ * ORDEN-84 · parte A — `X-Robots-Tag: noindex, nofollow` en las páginas privadas
+ * y de autenticación. No van en el `Disallow` de `robots.ts` a propósito: Google
+ * tiene que poder entrar para leer esta cabecera.
+ */
+const NOINDEX = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../../"),
@@ -10,6 +17,30 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     return [
+      {
+        source: "/dashboard/:path*",
+        headers: NOINDEX,
+      },
+      {
+        source: "/login",
+        headers: NOINDEX,
+      },
+      {
+        source: "/register",
+        headers: NOINDEX,
+      },
+      {
+        source: "/forgot-password",
+        headers: NOINDEX,
+      },
+      {
+        source: "/reset-password",
+        headers: NOINDEX,
+      },
+      {
+        source: "/verify-email",
+        headers: NOINDEX,
+      },
       {
         source: "/verify-email",
         headers: [{ key: "Referrer-Policy", value: "no-referrer" }],

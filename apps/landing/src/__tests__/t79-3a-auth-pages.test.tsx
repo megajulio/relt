@@ -222,17 +222,26 @@ describe('T79-3a · Referrer-Policy (next.config.ts)', () => {
     ).headers();
 
     const policy = (source: string) => {
-      const entry = headers.find((h) => h.source === source);
-      return entry?.headers.find((h) => h.key === 'Referrer-Policy')?.value;
+      const values = headers
+        .filter((h) => h.source === source)
+        .flatMap((h) => h.headers)
+        .filter((h) => h.key === 'Referrer-Policy')
+        .map((h) => h.value);
+      return values.length > 0 ? values.join(', ') : undefined;
     };
 
     expect(policy('/verify-email')).toBe('no-referrer');
     expect(policy('/reset-password')).toBe('no-referrer');
     expect(policy('/login')).toBeUndefined();
-    expect(headers.map((h) => h.source).sort()).toEqual([
-      '/reset-password',
-      '/verify-email',
-    ]);
+    // ORDEN-84 · parte A: `headers()` suma las reglas de `X-Robots-Tag` de las
+    // rutas privadas, así que la lista completa de reglas ya no es esta. Lo que
+    // esta prueba mide —qué rutas mandan `Referrer-Policy`— no cambia.
+    expect(
+      headers
+        .filter((h) => h.headers.some((header) => header.key === 'Referrer-Policy'))
+        .map((h) => h.source)
+        .sort(),
+    ).toEqual(['/reset-password', '/verify-email']);
   });
 });
 
