@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { getMessages, translate } from "@/i18n";
 import { I18nProvider } from "@/i18n/provider";
 import { getActiveLocale } from "@/i18n/server";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -10,6 +11,8 @@ const inter = Inter({ subsets: ["latin"] });
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getActiveLocale();
   return {
+    // ORDEN-84 · parte A: base para resolver las URLs relativas de la metadata.
+    metadataBase: new URL(SITE_URL),
     title: translate(locale, "app.title"),
     description: translate(locale, "app.description"),
   };
