@@ -132,3 +132,56 @@ describe('D2 · badge de la cabecera', () => {
     }
   });
 });
+
+
+describe('D3 · estados de la demo', () => {
+  /** Los literales en inglés que hoy están escritos a mano en `AgentDemo.tsx`. */
+  const ENGLISH_STATES = ['RUNNING', 'COMPLETED', 'ACTIVE', 'SUCCESS', 'pending'];
+
+  it('3 · los cinco estados salen del catálogo y se recorren todos los pasos (es y en)', () => {
+    for (const locale of LOCALES) {
+      for (const [name, values] of Object.entries(D3)) {
+        expect(CATALOG[locale][`landing.demo.state.${name}`], `${locale}:${name}`).toBe(
+          values[locale],
+        );
+      }
+    }
+
+    vi.useFakeTimers();
+    try {
+      for (const locale of LOCALES) {
+        const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+        const seen = new Set<string>();
+
+        for (let step = 0; step <= LAST; step++) {
+          const demo = visibleText(container);
+
+          if (locale === 'es') {
+            for (const phrase of ENGLISH_STATES) {
+              // Palabra completa: «delivered» no cuenta como «live».
+              expect(
+                new RegExp(`\\b${phrase}\\b`, 'i').test(demo),
+                `es paso ${step} · ${phrase}`,
+              ).toBe(false);
+            }
+          }
+
+          for (const values of Object.values(D3)) {
+            if (demo.includes(values[locale])) seen.add(values[locale]);
+          }
+
+          if (step < LAST) advance(container, 1);
+        }
+
+        expect([...seen].sort(), locale).toEqual(
+          Object.values(D3)
+            .map((values) => values[locale])
+            .sort(),
+        );
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

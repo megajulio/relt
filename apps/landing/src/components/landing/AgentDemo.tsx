@@ -322,7 +322,7 @@ export default function AgentDemo() {
                   : 'border-blue-400/20 bg-blue-400/10 text-blue-300'
               }`}
             >
-              {done ? 'Completed' : 'Running'}
+              {done ? t('landing.demo.state.completed') : t('landing.demo.state.running')}
             </span>
           </div>
 
@@ -387,7 +387,7 @@ export default function AgentDemo() {
                   : 'border-blue-400/30 bg-blue-400/10 text-blue-300'
               }`}
             >
-              {done ? 'COMPLETED' : 'ACTIVE'}
+              {done ? t('landing.demo.state.completed') : t('landing.demo.state.active')}
             </span>
           </div>
 
@@ -395,7 +395,11 @@ export default function AgentDemo() {
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
               <span className="truncate font-semibold text-blue-300"><AgentIdentifier text={current.tool} /></span>
               <span className={`shrink-0 transition-colors duration-300 ${done ? 'text-emerald-300' : 'text-blue-300'}`}>
-                {done ? '✓ SUCCESS' : '● RUNNING'}
+                {done ? (
+                  <>✓ {t('landing.demo.state.success')}</>
+                ) : (
+                  <>● {t('landing.demo.state.running')}</>
+                )}
               </span>
             </div>
             <pre className="h-36 overflow-hidden whitespace-pre"><AgentIdentifier text={current.code} /></pre>
@@ -426,7 +430,7 @@ export default function AgentDemo() {
                     {lit ? trace.lit : '○'}
                   </span>
                   <span>{t(trace.labelKey)}</span>
-                  <small className="inline-block w-14 font-mono normal-case text-slate-500">{lit ? '10:24' : 'pending'}</small>
+                  <small className="inline-block w-14 font-mono normal-case text-slate-500">{lit ? '10:24' : t('landing.demo.state.pending')}</small>
                 </div>
                 {i < TRACE.length - 1 && <span className="hidden text-blue-400 sm:inline">→</span>}
               </div>
