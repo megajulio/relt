@@ -82,6 +82,21 @@ beforeAll(() => {
   });
 });
 
+describe('A4 · insignia de Meta', () => {
+  it('7 · LandingV2 no renderiza meta.png ni «Meta Business Partners»; el robot sigue', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const images = Array.from(container.querySelectorAll('img'));
+      const src = (img: Element) => img.getAttribute('src') ?? '';
+
+      expect(images.filter((img) => src(img).includes('meta.png')).length, locale).toBe(0);
+      expect(visibleText(container), locale).not.toContain('Meta Business Partners');
+      expect(images.filter((img) => src(img).includes('logo_celN.png')).length, locale).toBe(1);
+      unmount();
+    }
+  });
+});
+
 describe('A3 · observabilidad (T3)', () => {
   it('6 · Observe no renderiza «100%», «~10ms» ni «p95»; sí renderiza T3', () => {
     for (const locale of LOCALES) {

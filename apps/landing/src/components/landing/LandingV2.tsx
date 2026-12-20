@@ -163,18 +163,6 @@ function Hero() {
             />
           </div>
 
-
-          <div className="flex justify-center shrink-0 mt-8 lg:mt-0">
-            <img
-              src="/images/meta.png"
-              alt={t("landing.relt-logo")}
-              width={350}
-              height={350}
-              className="w-full max-w-[300px] lg:max-w-[400px] h-auto object-contain"
-            />
-          </div>
-
-
         </div>
 
 
