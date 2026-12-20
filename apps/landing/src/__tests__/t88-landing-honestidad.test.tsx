@@ -82,6 +82,21 @@ beforeAll(() => {
   });
 });
 
+describe('A5 · «in» → «en»', () => {
+  it('8 · el titular de Conecta en es dice «Agente en Producción» y no «in Producción»', () => {
+    expect(es['landing.in']).toBe('en');
+
+    const { container, unmount } = renderWithI18n(<LandingV2 />, 'es');
+    const title = container.querySelector('#product h2');
+    expect(title).not.toBeNull();
+    const text = visibleText(title as HTMLElement);
+
+    expect(text).toContain('Agente en Producción');
+    expect(text).not.toContain('in Producción');
+    unmount();
+  });
+});
+
 describe('A4 · insignia de Meta', () => {
   it('7 · LandingV2 no renderiza meta.png ni «Meta Business Partners»; el robot sigue', () => {
     for (const locale of LOCALES) {
