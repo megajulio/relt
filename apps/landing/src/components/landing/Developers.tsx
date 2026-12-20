@@ -2,13 +2,14 @@
 
 import { useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { StateBadge, type DeveloperState } from './StateBadge';
 
 type DeveloperItem = {
   /** Identificador estable (clave de `developerExamples`); no se muestra. */
   id: string;
   /** Claves del catálogo: el texto se resuelve con `t()`. */
   titleKey: string;
-  state: 'Available' | 'Preview' | 'Roadmap';
+  state: DeveloperState;
   textKey: string;
 };
 
@@ -159,30 +160,6 @@ WhatsApp
 Customer`,
   },
 };
-
-function StateBadge({
-  state,
-}: {
-  state: DeveloperItem['state'];
-}) {
-  const t = useT();
-  const styles = {
-    Available:
-      'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
-    Preview:
-      'border-blue-400/20 bg-blue-400/10 text-blue-300',
-    Roadmap:
-      'border-white/10 bg-white/[0.02] text-slate-500',
-  };
-
-  return (
-    <span
-      className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] ${styles[state]}`}
-    >
-      {t('landing.developers.state.' + state.toLowerCase())}
-    </span>
-  );
-}
 
 export default function Developers() {
   const t = useT();

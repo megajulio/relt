@@ -5,6 +5,7 @@ import AgentDemo from './AgentDemo';
 import Build from './Build';
 import Observe from './Observe';
 import Developers from './Developers';
+import { StateBadge } from './StateBadge';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useT } from '@/i18n/provider';
 
@@ -356,21 +357,7 @@ function Hero() {
                 {t("landing.production-2")}
               </span>
 
-              <span
-                className="
-                  rounded-full
-                  border border-emerald-400/15
-                  bg-emerald-400/[0.04]
-                  px-3 py-1
-                  text-[11px]
-                  font-medium
-                  uppercase
-                  tracking-wide
-                  text-emerald-300
-                "
-              >
-                {t("landing.developers.state.roadmap")}
-              </span>
+              <StateBadge state="Roadmap" />
             </div>
 
             {/* Title */}
@@ -543,35 +530,18 @@ function Pricing() {
           </div>
 
           {/* Production */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-left sm:p-9">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
-              {t("landing.production-2")}
-            </p>
+          <article className="rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-left sm:p-9">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+                {t("landing.production-2")}
+              </p>
 
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">
-              {t("landing.ready-for-a-real-whatsapp-number")}
-            </h3>
+              <StateBadge state="Roadmap" />
+            </div>
 
             <p className="mt-4 text-sm leading-6 text-slate-400">
               {t("landing.keep-the-agent-you-built-in-the-sandbox-and-take-it-to-p")}
             </p>
-
-            <div className="mt-8 space-y-4">
-              {[
-                'Keep the same Agent',
-                'Connect a real WhatsApp number',
-                'Production infrastructure',
-                'Usage-based plans as RELT evolves',
-              ].map((feature) => (
-                <div
-                  key={feature}
-                  className="flex items-start gap-3 text-sm text-slate-300"
-                >
-                  <span className="mt-0.5 text-blue-400">✓</span>
-                  <span>{feature}</span>
-                </div>
-              ))}
-            </div>
 
             <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.02] p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
@@ -590,7 +560,7 @@ function Pricing() {
               {t("landing.see-how-it-works")}
               <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </article>
         </div>
 
         {/* Bottom message */}

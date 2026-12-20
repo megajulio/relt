@@ -65,6 +65,14 @@ const SUBTITLE: Record<Locale, string> = {
 /** Lo que el subtítulo de Conecta ya no puede afirmar (A7). */
 const SUBTITLE_FORBIDDEN = ['números de empresa reales', 'real business numbers'];
 
+/** Lo que la tarjeta «Producción» de Pricing ya no puede renderizar (A8). */
+const PRICING_FORBIDDEN = [
+  '¿Listo para un número real de WhatsApp?',
+  'Ready for a real WhatsApp number?',
+  'Connect a real WhatsApp number',
+  'Production infrastructure',
+];
+
 /** Cualquier plazo en días del trial: «10 días», «10 days», «10-day». */
 const DAY_DEADLINE = /10\s*d[ií]as|10\s*days|10-day/i;
 
@@ -292,6 +300,67 @@ describe('A7 · subtítulo de Conecta', () => {
       for (const phrase of SUBTITLE_FORBIDDEN) {
         expect(text, `${locale} · ${phrase}`).not.toContain(phrase);
       }
+      unmount();
+    }
+  });
+});
+
+describe('A8 · tarjeta «Producción» de Pricing y badges «En camino»', () => {
+  /** Badges: los elementos cuyo texto visible es exactamente el del estado. */
+  function badgesWithText(root: Element, label: string): Element[] {
+    return Array.from(root.querySelectorAll('span')).filter(
+      (element) => visibleText(element as HTMLElement) === label,
+    );
+  }
+
+  it('11 · la tarjeta Producción no promete un número real y muestra «En camino» y T2 (es y en)', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const card = container.querySelector('#pricing article');
+      expect(card, `${locale}: tarjeta Producción de Pricing`).not.toBeNull();
+      const text = visibleText(card as HTMLElement);
+
+      for (const phrase of PRICING_FORBIDDEN) {
+        expect(text, `${locale} · tarjeta · ${phrase}`).not.toContain(phrase);
+      }
+      expect(text, locale).toContain(CATALOG[locale]['landing.production-2']);
+      expect(text, locale).toContain(ROADMAP_BADGE[locale]);
+      expect(text, locale).toContain(T2[locale]);
+
+      // La promesa no sobrevive en ninguna otra parte de la página.
+      const page = visibleText(container);
+      for (const phrase of PRICING_FORBIDDEN) {
+        expect(page, `${locale} · página · ${phrase}`).not.toContain(phrase);
+      }
+      unmount();
+    }
+  });
+
+  it('12 · los badges «En camino» de Conecta y Pricing copian las clases del de Desarrolladores', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+
+      const developers = container.querySelector('#developers');
+      expect(developers, `${locale}: Desarrolladores`).not.toBeNull();
+      const reference = badgesWithText(developers as Element, ROADMAP_BADGE[locale]);
+      expect(reference.length, `${locale}: badges de roadmap en Desarrolladores`).toBeGreaterThan(0);
+      const referenceClass = reference[0].className;
+      for (const badge of reference) {
+        expect(badge.className, `${locale}: badge de Desarrolladores`).toBe(referenceClass);
+      }
+
+      const connectCard = container.querySelectorAll('#product article')[1];
+      expect(connectCard, `${locale}: tarjeta Meta de Conecta`).not.toBeNull();
+      const connect = badgesWithText(connectCard, ROADMAP_BADGE[locale]);
+      expect(connect.length, `${locale}: badges en la tarjeta Meta`).toBe(1);
+      expect(connect[0].className, `${locale}: badge de Conecta`).toBe(referenceClass);
+
+      const pricingCard = container.querySelector('#pricing article');
+      expect(pricingCard, `${locale}: tarjeta Producción de Pricing`).not.toBeNull();
+      const pricing = badgesWithText(pricingCard as Element, ROADMAP_BADGE[locale]);
+      expect(pricing.length, `${locale}: badges en la tarjeta Producción`).toBe(1);
+      expect(pricing[0].className, `${locale}: badge de Pricing`).toBe(referenceClass);
+
       unmount();
     }
   });
