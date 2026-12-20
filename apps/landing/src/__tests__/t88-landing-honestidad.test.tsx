@@ -30,6 +30,23 @@ const T1: Record<Locale, string> = {
   en: 'Free sandbox with a monthly usage cap of USD 5.',
 };
 
+const T2: Record<Locale, string> = {
+  es: 'Conexión con WhatsApp Cloud API de Meta.',
+  en: "Connect to Meta's WhatsApp Cloud API.",
+};
+
+/** Badge existente de Desarrolladores para n8n, MCP y Embeds (A2). */
+const ROADMAP_BADGE: Record<Locale, string> = {
+  es: es['landing.developers.state.roadmap'],
+  en: en['landing.developers.state.roadmap'],
+};
+
+/** Texto actual de la tarjeta de la prueba sobre la tarjeta de crédito (se conserva tal cual). */
+const NO_CREDIT_CARD: Record<Locale, string> = {
+  es: 'No hace falta tarjeta.',
+  en: 'No credit card required.',
+};
+
 /** Cualquier plazo en días del trial: «10 días», «10 days», «10-day». */
 const DAY_DEADLINE = /10\s*d[ií]as|10\s*days|10-day/i;
 
@@ -56,6 +73,59 @@ beforeAll(() => {
       removeEventListener: () => {},
       dispatchEvent: () => false,
     }),
+  });
+});
+
+describe('A2 · Meta (T2) y textos sin respaldo', () => {
+  it('3 · landing.meta-production-ready es igual a T2 en es y en', () => {
+    expect(es['landing.meta-production-ready']).toBe(T2.es);
+    expect(en['landing.meta-production-ready']).toBe(T2.en);
+  });
+
+  it('3b · la fila de pruebas del hero renderiza T2 en es y en', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      expect(visibleText(container), locale).toContain(T2[locale]);
+      unmount();
+    }
+  });
+
+  it('4 · la tarjeta Meta de Conecta muestra «En camino», contiene T2 y no enlaza a nada', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const card = container.querySelectorAll('#product article')[1];
+      expect(card, locale).not.toBeNull();
+      const text = visibleText(card as HTMLElement);
+
+      expect(text, locale).toContain(T2[locale]);
+      expect(text, locale).toContain(ROADMAP_BADGE[locale]);
+      expect((card as Element).querySelectorAll('a').length, locale).toBe(0);
+      expect(text, locale).not.toContain('Pasa a producción');
+      expect(text, locale).not.toContain('Go live');
+      expect(text, locale).not.toContain('Conectar Meta');
+      expect(text, locale).not.toContain('Connect Meta');
+      unmount();
+    }
+  });
+
+  it('5 · no quedan «No billing during the trial», «DEVELOPER TRIAL» ni el cobro en prueba', () => {
+    const forbidden = [
+      'Sin cobros durante la prueba',
+      'No se cobra durante la prueba',
+      'No billing during the trial',
+      'DEVELOPER TRIAL',
+      'PRUEBA DE DESARROLLADOR',
+    ];
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const text = visibleText(container);
+      for (const phrase of forbidden) {
+        expect(text, `${locale} · ${phrase}`).not.toContain(phrase);
+      }
+      // Texto actual del catálogo (la orden manda conservarlo tal cual, no el literal de la orden).
+      expect(text, locale).toContain(NO_CREDIT_CARD[locale]);
+      unmount();
+    }
   });
 });
 

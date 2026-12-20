@@ -381,7 +381,7 @@ function Hero() {
                   text-emerald-300
                 "
               >
-                {t("landing.go-live")}
+                {t("landing.developers.state.roadmap")}
               </span>
             </div>
 
@@ -394,36 +394,6 @@ function Hero() {
             <p className="mt-3 max-w-xl leading-7 text-slate-400">
               {t("landing.connect-real-whatsapp-business-numbers-without-rebuildin")}
             </p>
-
-            {/* CTA */}
-            <div className="mt-6">
-              <a
-                href="/register"
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  text-sm
-                  font-semibold
-                  text-emerald-300
-                  transition-colors
-                  duration-200
-                  hover:text-emerald-200
-                "
-              >
-                {t("landing.connect-meta")}
-                <span
-                  aria-hidden="true"
-                  className="
-                    transition-transform
-                    duration-200
-                    group-hover:translate-x-1
-                  "
-                >
-                  →
-                </span>
-              </a>
-            </div>
 
             {/* Technical evidence */}
             <div
@@ -532,13 +502,7 @@ function Pricing() {
             <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-blue-500/10 blur-3xl" />
 
             <div className="relative">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  {t("landing.developer-trial")}
-                </p>
-              </div>
-
-              <div className="mt-6 flex items-end gap-2">
+              <div className="flex items-end gap-2">
                 <span className="text-5xl font-semibold tracking-tight text-white">
                   $0
                 </span>
@@ -576,7 +540,7 @@ function Pricing() {
 
               <div className="mt-7 border-t border-white/10 pt-5">
                 <p className="text-sm leading-6 text-slate-500">
-                  {t("landing.no-billing-during-the-trial-no-credit-card-required")}
+                  {t("landing.no-credit-card-required")}
                 </p>
               </div>
 
