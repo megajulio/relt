@@ -536,20 +536,17 @@ function Pricing() {
                 <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
                   {t("landing.developer-trial")}
                 </p>
-
-                <span className="rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-xs font-semibold text-blue-300">
-                  {t("landing.10-days-free")}
-                </span>
               </div>
 
               <div className="mt-6 flex items-end gap-2">
                 <span className="text-5xl font-semibold tracking-tight text-white">
                   $0
                 </span>
-                <span className="pb-1 text-sm text-slate-500">
-                  {t("landing.for-10-days")}
-                </span>
               </div>
+
+              <p className="mt-2 text-sm leading-6 text-slate-500">
+                {t("landing.free-sandbox-monthly-cap")}
+              </p>
 
               <p className="mt-4 max-w-xl text-sm leading-6 text-slate-400">
                 {t("landing.everything-you-need-to-create-test-and-refine-an-ai-agen")}
@@ -699,7 +696,7 @@ function FinalCTA() {
           </div>
 
           <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
-            {t("landing.10-days-free-evolution-sandbox-meta-production")}
+            {t("landing.free-sandbox-strip")}
           </p>
         </div>
       </div>
