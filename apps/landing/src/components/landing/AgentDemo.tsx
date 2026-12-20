@@ -438,6 +438,10 @@ export default function AgentDemo() {
           })}
         </div>
       </footer>
+
+      <p className="relative px-5 pb-4 pt-3 text-[10px] text-slate-600 sm:px-6">
+        {t('landing.demo.illustrative-values')}
+      </p>
     </section>
   );
 }

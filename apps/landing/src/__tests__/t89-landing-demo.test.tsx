@@ -58,6 +58,12 @@ const D4: Record<Locale, string> = {
 };
 
 /** Texto visible de un contenedor, con los espacios colapsados. */
+/** D5 · nota bajo la demo del hero. */
+const D5: Record<Locale, string> = {
+  es: 'Valores ilustrativos.',
+  en: 'Illustrative values.',
+};
+
 /** Texto visible de un contenedor, con los espacios colapsados. */
 function visibleText(container: HTMLElement): string {
   return (container.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -226,6 +232,34 @@ describe('D4 · mensaje del cliente', () => {
       } else {
         expect(page, 'en: mensaje en español').not.toContain('Necesito 30');
       }
+      unmount();
+    }
+  });
+});
+
+
+describe('D5 · valores ilustrativos', () => {
+  it('5 · la nota D5 aparece exactamente una vez, debajo de la demo del hero', () => {
+    for (const locale of LOCALES) {
+      expect(CATALOG[locale]['landing.demo.illustrative-values'], locale).toBe(D5[locale]);
+
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const page = visibleText(container);
+      expect(page.split(D5[locale]).length - 1, `${locale}: apariciones`).toBe(1);
+
+      const demo = container.querySelector('#agent-demo');
+      expect(demo, `${locale}: demo`).not.toBeNull();
+      const notes = Array.from((demo as Element).querySelectorAll('p')).filter(
+        (paragraph) => visibleText(paragraph as HTMLElement) === D5[locale],
+      );
+      expect(notes.length, `${locale}: nota`).toBe(1);
+
+      const footer = (demo as Element).querySelector('footer');
+      expect(footer, `${locale}: pie de la demo`).not.toBeNull();
+      expect(
+        (footer as Element).compareDocumentPosition(notes[0]) & Node.DOCUMENT_POSITION_FOLLOWING,
+        `${locale}: la nota va debajo`,
+      ).toBeTruthy();
       unmount();
     }
   });
