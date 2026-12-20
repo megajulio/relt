@@ -55,6 +55,16 @@ const NO_CREDIT_CARD: Record<Locale, string> = {
   en: 'No credit card required.',
 };
 
+/** A7 · subtítulo de Conecta (ANEXO-88-A), literal. */
+const SUBTITLE_KEY = 'landing.test-your-agents-quickly-in-the-sandbox';
+const SUBTITLE: Record<Locale, string> = {
+  es: 'Prueba tus agentes rápido en el sandbox.',
+  en: 'Test your agents quickly in the sandbox.',
+};
+
+/** Lo que el subtítulo de Conecta ya no puede afirmar (A7). */
+const SUBTITLE_FORBIDDEN = ['números de empresa reales', 'real business numbers'];
+
 /** Cualquier plazo en días del trial: «10 días», «10 days», «10-day». */
 const DAY_DEADLINE = /10\s*d[ií]as|10\s*days|10-day/i;
 
@@ -260,6 +270,28 @@ describe('A1 · trial sin plazo en días (T1)', () => {
       const pricing = container.querySelector('#pricing');
       expect(pricing, locale).not.toBeNull();
       expect(occurrences(visibleText(pricing as HTMLElement), T1[locale]), locale).toBe(1);
+      unmount();
+    }
+  });
+});
+
+describe('A7 · subtítulo de Conecta', () => {
+  it('10 · el subtítulo dice el texto de A7 y no promete Meta ni números reales (es y en)', () => {
+    for (const locale of LOCALES) {
+      expect(CATALOG[locale][SUBTITLE_KEY], `${locale}:${SUBTITLE_KEY}`).toBe(SUBTITLE[locale]);
+    }
+
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const subtitle = container.querySelector('#product h2 + p');
+      expect(subtitle, `${locale}: subtítulo de Conecta`).not.toBeNull();
+      const text = visibleText(subtitle as HTMLElement);
+
+      expect(text, locale).toBe(SUBTITLE[locale]);
+      expect(text, locale).not.toContain('Meta');
+      for (const phrase of SUBTITLE_FORBIDDEN) {
+        expect(text, `${locale} · ${phrase}`).not.toContain(phrase);
+      }
       unmount();
     }
   });

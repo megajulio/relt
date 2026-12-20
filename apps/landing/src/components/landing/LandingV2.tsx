@@ -148,7 +148,7 @@ function Hero() {
             </h2>
 
             <p className="mt-5 text-lg leading-8 text-slate-400">
-              {t("landing.test-your-agents-quickly-then-connect-real-business-numb")}
+              {t("landing.test-your-agents-quickly-in-the-sandbox")}
             </p>
           </div>
 
