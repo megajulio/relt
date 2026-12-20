@@ -26,7 +26,10 @@ type ExecutionStep = {
   kind: string;
   /** Claves del catálogo (se resuelven con `t()` en el render). */
   labelKey: string;
-  value: string;
+  /** Clave del catálogo cuando el valor es texto de interfaz (D4). */
+  valueKey?: string;
+  /** Valor literal: dato de ejemplo con forma de código (no se traduce). */
+  value?: string;
   meta: string;
   detailKey: string;
   facts: { k: string; v: string }[];
@@ -37,7 +40,7 @@ const executionSteps: ExecutionStep[] = [
     id: 'message',
     kind: 'Message',
     labelKey: 'landing.observe.message.label',
-    value: 'Necesito 30 camisetas blancas.',
+    valueKey: 'landing.demo.customer-message',
     meta: '10:24',
     detailKey: 'landing.observe.message.detail',
     facts: [
@@ -135,6 +138,8 @@ function ExecutionTrace({
   onSelect: (id: string) => void;
 }) {
   const t = useT();
+  const valueOf = (step: ExecutionStep) =>
+    step.valueKey ? t(step.valueKey) : step.value ?? '';
   const selectedStep =
     executionSteps.find((step) => step.id === selectedId) ??
     executionSteps[0];
@@ -229,7 +234,7 @@ function ExecutionTrace({
                           active ? 'text-blue-300' : 'text-slate-500',
                         ].join(' ')}
                       >
-                        <AgentIdentifier text={step.value} />
+                        <AgentIdentifier text={valueOf(step)} />
                       </span>
                     </span>
                   </button>
@@ -251,7 +256,7 @@ function ExecutionTrace({
               </p>
 
               <h3 className="mt-2 break-words font-mono text-lg font-semibold text-white">
-                <AgentIdentifier text={selectedStep.value} />
+                <AgentIdentifier text={valueOf(selectedStep)} />
               </h3>
             </div>
 

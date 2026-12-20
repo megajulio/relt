@@ -51,6 +51,13 @@ const D3 = {
   pending: { es: 'Pendiente', en: 'Pending' },
 } as const;
 
+/** D4 · mensaje del cliente (hero y Observar). */
+const D4: Record<Locale, string> = {
+  es: 'Necesito 30 camisetas blancas.',
+  en: 'I need 30 white T-shirts.',
+};
+
+/** Texto visible de un contenedor, con los espacios colapsados. */
 /** Texto visible de un contenedor, con los espacios colapsados. */
 function visibleText(container: HTMLElement): string {
   return (container.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -185,3 +192,42 @@ describe('D3 · estados de la demo', () => {
     }
   });
 });
+
+describe('D4 · mensaje del cliente', () => {
+  function textsIn(root: Element, value: string): string[] {
+    return Array.from(root.querySelectorAll('*'))
+      .map((element) => visibleText(element as HTMLElement))
+      .filter((text) => text === value);
+  }
+
+  it('4 · el mensaje es D4 en el hero y en Observar, idéntico (es y en)', () => {
+    for (const locale of LOCALES) {
+      expect(CATALOG[locale]['landing.demo.customer-message'], locale).toBe(D4[locale]);
+
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const demo = container.querySelector('#agent-demo');
+      const observe = container.querySelector('#observe');
+      expect(demo, `${locale}: demo`).not.toBeNull();
+      expect(observe, `${locale}: Observar`).not.toBeNull();
+
+      const inDemo = textsIn(demo as Element, D4[locale]);
+      const inObserve = textsIn(observe as Element, D4[locale]);
+      expect(inDemo.length, `${locale}: hero`).toBeGreaterThan(0);
+      expect(inObserve.length, `${locale}: Observar`).toBeGreaterThan(0);
+
+      // Idéntico entre secciones: el mismo texto exacto (y ninguno del otro idioma).
+      for (const text of [...inDemo, ...inObserve]) {
+        expect(text, `${locale}: idéntico`).toBe(D4[locale]);
+      }
+      // Ninguno del otro idioma.
+      const page = visibleText(container);
+      if (locale === 'es') {
+        expect(page, 'es: mensaje en inglés').not.toContain(D4.en);
+      } else {
+        expect(page, 'en: mensaje en español').not.toContain('Necesito 30');
+      }
+      unmount();
+    }
+  });
+});
+

@@ -147,7 +147,7 @@ function WhatsAppPanel({ done }: { done: boolean }) {
         <div className="flex h-full flex-col gap-2">
           <span className="self-center rounded-full bg-slate-900/70 px-2.5 py-0.5 text-[10px] text-slate-500">{t("landing.demo.today")}</span>
           <div className="w-fit max-w-[85%] rounded-xl rounded-tl-sm bg-[#1f2c33] px-3.5 py-2.5">
-            <p className="text-sm leading-6 text-slate-100">{t("landing.demo.necesito-30-camisetas-blancas")}</p>
+            <p className="text-sm leading-6 text-slate-100">{t("landing.demo.customer-message")}</p>
             <div className="mt-0.5 text-right text-[10px] text-slate-500">10:24</div>
           </div>
 
