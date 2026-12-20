@@ -3,6 +3,23 @@
 import { useState } from 'react';
 import { useT } from '@/i18n/provider';
 
+/**
+ * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
+ * Obfuscation no reescriba el identificador `nombre@versión`. El texto visible
+ * queda idéntico.
+ */
+function AgentIdentifier({ text }: { text: string }) {
+  const [name, ...version] = text.split('@');
+  if (version.length === 0) return <>{text}</>;
+  return (
+    <>
+      {name}
+      <span>@</span>
+      {version.join('@')}
+    </>
+  );
+}
+
 type ExecutionStep = {
   id: string;
   /** Clave de color en `kindColor`; no se muestra. */
@@ -212,7 +229,7 @@ function ExecutionTrace({
                           active ? 'text-blue-300' : 'text-slate-500',
                         ].join(' ')}
                       >
-                        {step.value}
+                        <AgentIdentifier text={step.value} />
                       </span>
                     </span>
                   </button>
@@ -234,7 +251,7 @@ function ExecutionTrace({
               </p>
 
               <h3 className="mt-2 break-words font-mono text-lg font-semibold text-white">
-                {selectedStep.value}
+                <AgentIdentifier text={selectedStep.value} />
               </h3>
             </div>
 

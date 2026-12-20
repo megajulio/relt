@@ -310,7 +310,7 @@ function Hero() {
                 <span className="text-slate-600">{t("landing.agent-2")}</span>{" "}
                 ={" "}
                 <span className="text-blue-300">
-                  {t("landing.sales-assistant-1-1-1")}
+                  {t("landing.sales-assistant")}<span>@</span>{t("landing.sales-assistant-version")}
                 </span>
               </div>
 
@@ -400,7 +400,7 @@ function Hero() {
                 <span className="text-slate-600">{t("landing.agent-2")}</span>{" "}
                 ={" "}
                 <span className="text-blue-300">
-                  {t("landing.sales-assistant-1-1-1")}
+                  {t("landing.sales-assistant")}<span>@</span>{t("landing.sales-assistant-version")}
                 </span>
               </div>
 

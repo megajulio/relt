@@ -3,6 +3,23 @@
 import { useMemo, useState } from 'react';
 import { useT } from '@/i18n/provider';
 
+/**
+ * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
+ * Obfuscation no reescriba el identificador `nombre@versión`. El texto visible
+ * queda idéntico.
+ */
+function AgentIdentifier({ text }: { text: string }) {
+  const [name, ...version] = text.split('@');
+  if (version.length === 0) return <>{text}</>;
+  return (
+    <>
+      {name}
+      <span>@</span>
+      {version.join('@')}
+    </>
+  );
+}
+
 // Orden #62 · ANEXO-62-A (D3): los datos de módulo guardan claves del catálogo;
 // el texto se resuelve en el render con `t()` (`example` es técnico, no se traduce).
 const buildGroups = [
@@ -289,7 +306,7 @@ function ArchitectureTree({
             </p>
           </div>
           <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1 font-mono text-[10px] text-blue-300">
-            {selectedItem.example}
+            <AgentIdentifier text={selectedItem.example} />
           </span>
         </div>
         <p className="mt-3 font-sans text-xs leading-5 text-slate-500">
@@ -378,7 +395,7 @@ function CapabilityCard({
       >
         <span className="text-slate-600">{t("landing.build.example")}</span>{' '}
         <span className={active || isExecution ? 'text-blue-300' : 'text-slate-300'}>
-          {item.example}
+          <AgentIdentifier text={item.example} />
         </span>
       </div>
     </button>

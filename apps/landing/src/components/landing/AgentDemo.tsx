@@ -3,6 +3,23 @@
 import { useEffect, useState } from 'react';
 import { useT } from '@/i18n/provider';
 
+/**
+ * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
+ * Obfuscation no reescriba el identificador `nombre@versión`. El texto visible
+ * queda idéntico.
+ */
+function AgentIdentifier({ text }: { text: string }) {
+  const [name, ...version] = text.split('@');
+  if (version.length === 0) return <>{text}</>;
+  return (
+    <>
+      {name}
+      <span>@</span>
+      {version.join('@')}
+    </>
+  );
+}
+
 type Step = {
   /** Clave del catálogo (el texto se resuelve con `t()`). */
   titleKey: string;
@@ -350,7 +367,7 @@ export default function AgentDemo() {
                         state === 'active' ? 'text-blue-300' : state === 'done' ? 'text-slate-500' : 'text-slate-600'
                       }`}
                     >
-                      {s.detail}
+                      <AgentIdentifier text={s.detail} />
                     </p>
                   </div>
                 </li>
@@ -376,12 +393,12 @@ export default function AgentDemo() {
 
           <div className="rounded-2xl border border-white/10 bg-slate-950/80 p-4 font-mono text-[11px] leading-6 text-slate-400">
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
-              <span className="truncate font-semibold text-blue-300">{current.tool}</span>
+              <span className="truncate font-semibold text-blue-300"><AgentIdentifier text={current.tool} /></span>
               <span className={`shrink-0 transition-colors duration-300 ${done ? 'text-emerald-300' : 'text-blue-300'}`}>
                 {done ? '✓ SUCCESS' : '● RUNNING'}
               </span>
             </div>
-            <pre className="h-36 overflow-hidden whitespace-pre">{current.code}</pre>
+            <pre className="h-36 overflow-hidden whitespace-pre"><AgentIdentifier text={current.code} /></pre>
             <div className="mt-4 border-t border-white/10 pt-3 text-emerald-300">{t("landing.demo.agent-runtime-connected")}</div>
           </div>
 

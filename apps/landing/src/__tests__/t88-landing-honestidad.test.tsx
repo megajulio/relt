@@ -7,7 +7,9 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import enJson from '@/i18n/messages/en.json';
 import esJson from '@/i18n/messages/es.json';
+import { act } from '@testing-library/react';
 import LandingV2 from '@/components/landing/LandingV2';
+import AgentDemo from '@/components/landing/AgentDemo';
 import Observe from '@/components/landing/Observe';
 import { renderWithI18n } from './render-with-i18n';
 
@@ -79,6 +81,53 @@ beforeAll(() => {
       removeEventListener: () => {},
       dispatchEvent: () => false,
     }),
+  });
+});
+
+describe('A6 · Cloudflare Email Obfuscation', () => {
+  const IDENTIFIER = 'sales-assistant@1.1.1';
+  const PATTERN = /\S+@\d+\.\d+\.\d+/;
+
+  function textNodes(root: HTMLElement): string[] {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const out: string[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      out.push(node.nodeValue ?? '');
+    }
+    return out;
+  }
+
+  function expectSplitRender(root: HTMLElement, where: string) {
+    for (const node of textNodes(root)) {
+      expect(PATTERN.test(node), `${where} → ${JSON.stringify(node)}`).toBe(false);
+    }
+    expect(visibleText(root), where).toContain(IDENTIFIER);
+  }
+
+  it('9 · LandingV2 no emite el patrón nombre@versión en ningún nodo de texto (es y en)', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      expectSplitRender(container, `LandingV2 ${locale}`);
+      unmount();
+    }
+  });
+
+  it('9b · AgentDemo, en los 6 pasos, mantiene el «@» en su propio nodo (es y en)', () => {
+    vi.useFakeTimers();
+    try {
+      for (const locale of LOCALES) {
+        const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+        for (let step = 0; step < 6; step++) {
+          expectSplitRender(container, `AgentDemo ${locale} paso ${step}`);
+          act(() => {
+            vi.advanceTimersByTime(900);
+          });
+        }
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
