@@ -290,7 +290,7 @@ export default function AgentDemo() {
           <span className="h-3 w-3 rounded-full bg-amber-400" aria-hidden="true" />
           <span className="h-3 w-3 rounded-full bg-emerald-400" aria-hidden="true" />
           <h2 id="agent-demo-title" className="ml-3 text-xs font-semibold tracking-wide text-slate-300 sm:text-sm">
-            {t("landing.demo.real-agent-demo")}
+            {t("landing.demo.example-run")}
           </h2>
         </div>
         <div
@@ -304,7 +304,7 @@ export default function AgentDemo() {
             className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${done ? 'bg-emerald-300' : 'animate-pulse bg-blue-300'}`}
             aria-hidden="true"
           />
-          {done ? 'Completed' : 'Live'}
+          {done ? t('landing.demo.state.completed') : t('landing.demo.state.example')}
         </div>
       </header>
 

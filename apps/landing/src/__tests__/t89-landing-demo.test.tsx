@@ -1,0 +1,134 @@
+/**
+ * ORDEN-89 · Landing: coherencia de la demostración (Tramo 2 del POLISH).
+ *
+ * Un test por regla de la orden (§Pruebas), siempre por la interfaz pública: el
+ * catálogo (es/en) y el render de los componentes. Los textos D1–D6 son
+ * literales aprobados: se escriben aquí tal cual.
+ */
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent } from '@testing-library/react';
+import enJson from '@/i18n/messages/en.json';
+import esJson from '@/i18n/messages/es.json';
+import AgentDemo from '@/components/landing/AgentDemo';
+import LandingV2 from '@/components/landing/LandingV2';
+import { renderWithI18n } from './render-with-i18n';
+
+// El selector de idioma vive en la cabecera de la landing y usa `useRouter`.
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }),
+  usePathname: () => '/',
+}));
+
+const en = enJson as Record<string, string>;
+const es = esJson as Record<string, string>;
+
+const LOCALES = ['es', 'en'] as const;
+type Locale = (typeof LOCALES)[number];
+
+const CATALOG: Record<Locale, Record<string, string>> = { es, en };
+
+/** Los seis pasos de la animación (0 a 5). */
+const LAST = 5;
+
+/** D1 · título de la demo. */
+const D1: Record<Locale, string> = {
+  es: 'Ejemplo de ejecución',
+  en: 'Example run',
+};
+
+/** D2 · badge de ejecución de la cabecera. */
+const D2: Record<Locale, string> = {
+  es: 'Ejemplo',
+  en: 'Example',
+};
+
+/** D3 · los cinco estados. */
+const D3 = {
+  running: { es: 'En curso', en: 'Running' },
+  completed: { es: 'Completado', en: 'Completed' },
+  active: { es: 'Activo', en: 'Active' },
+  success: { es: 'Correcto', en: 'Success' },
+  pending: { es: 'Pendiente', en: 'Pending' },
+} as const;
+
+/** Texto visible de un contenedor, con los espacios colapsados. */
+function visibleText(container: HTMLElement): string {
+  return (container.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
+
+/** El badge de estado de la cabecera de la demo (hermano del título). */
+function headerBadge(container: HTMLElement): HTMLElement {
+  const title = container.querySelector('#agent-demo-title');
+  return (title as Element).parentElement?.nextElementSibling as HTMLElement;
+}
+
+/** Avanza `steps` pasos de la animación (900 ms cada uno). */
+function advance(container: HTMLElement, steps: number) {
+  void container;
+  act(() => {
+    vi.advanceTimersByTime(900 * steps);
+  });
+}
+
+beforeAll(() => {
+  // jsdom no implementa matchMedia; AgentDemo lo usa al montar.
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: (query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  });
+});
+
+describe('D1 · título de la demo', () => {
+  it('1 · el título es D1 y no queda «DEMO DE AGENTE REAL», «REAL AGENT DEMO» ni «real»', () => {
+    for (const locale of LOCALES) {
+      expect(CATALOG[locale]['landing.demo.example-run'], locale).toBe(D1[locale]);
+
+      const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+      const title = container.querySelector('#agent-demo-title');
+      expect(title, `${locale}: título`).not.toBeNull();
+      const text = visibleText(title as HTMLElement);
+
+      expect(text, locale).toBe(D1[locale]);
+      expect(text.toLowerCase(), `${locale}: «real» como adjetivo`).not.toContain('real');
+
+      const demo = visibleText(container);
+      for (const phrase of ['DEMO DE AGENTE REAL', 'REAL AGENT DEMO']) {
+        expect(demo, `${locale} · ${phrase}`).not.toContain(phrase);
+      }
+      unmount();
+    }
+  });
+});
+
+describe('D2 · badge de la cabecera', () => {
+  it('2 · ningún paso muestra «LIVE» y el badge de ejecución es D2', () => {
+    vi.useFakeTimers();
+    try {
+      for (const locale of LOCALES) {
+        const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+
+        for (let step = 0; step <= LAST; step++) {
+          const demo = visibleText(container);
+          expect(/\bLIVE\b/i.test(demo), `${locale} paso ${step}: LIVE`).toBe(false);
+
+          const expected = step === LAST ? D3.completed[locale] : D2[locale];
+          expect(visibleText(headerBadge(container)), `${locale} paso ${step}`).toBe(expected);
+
+          if (step < LAST) advance(container, 1);
+        }
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
