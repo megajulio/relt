@@ -414,7 +414,7 @@ export default function AgentDemo() {
             }}
             className="mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:bg-blue-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-400"
           >
-            {t("landing.demo.replay-execution")}
+            {t("landing.demo.play-again")}
           </button>
         </section>
       </div>

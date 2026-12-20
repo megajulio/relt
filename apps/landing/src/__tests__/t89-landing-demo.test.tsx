@@ -64,6 +64,12 @@ const D5: Record<Locale, string> = {
   en: 'Illustrative values.',
 };
 
+/** D6 · botón de repetición. */
+const D6: Record<Locale, string> = {
+  es: 'Ver de nuevo',
+  en: 'Play again',
+};
+
 /** Texto visible de un contenedor, con los espacios colapsados. */
 function visibleText(container: HTMLElement): string {
   return (container.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -261,6 +267,37 @@ describe('D5 · valores ilustrativos', () => {
         `${locale}: la nota va debajo`,
       ).toBeTruthy();
       unmount();
+    }
+  });
+});
+
+
+describe('D6 · botón de repetición', () => {
+  it('6 · el botón dice D6 y al pulsarlo la demo vuelve al paso inicial', () => {
+    vi.useFakeTimers();
+    try {
+      for (const locale of LOCALES) {
+        expect(CATALOG[locale]['landing.demo.play-again'], locale).toBe(D6[locale]);
+
+        const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+        advance(container, LAST);
+        expect(visibleText(headerBadge(container)), `${locale}: al final`).toBe(
+          D3.completed[locale],
+        );
+
+        const button = container.querySelector('#agent-demo button') as HTMLElement | null;
+        expect(button, `${locale}: botón`).not.toBeNull();
+        expect(visibleText(button as HTMLElement), locale).toBe(D6[locale]);
+
+        fireEvent.click(button as HTMLElement);
+
+        expect(visibleText(headerBadge(container)), `${locale}: vuelve al inicio`).toBe(D2[locale]);
+        const footer = visibleText(container.querySelector('#agent-demo footer') as HTMLElement);
+        expect(footer, `${locale}: pasos sin ejecutar`).toContain(D3.pending[locale]);
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
     }
   });
 });
