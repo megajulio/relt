@@ -361,23 +361,11 @@ export default function Observe() {
 
         <ExecutionTrace selectedId={selectedId} onSelect={setSelectedId} />
 
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <div className="mt-5 grid max-w-md gap-5">
           <MetricCard
-            label="API"
-            value="100%"
-            description="Latest observed production availability."
-          />
-
-          <MetricCard
-            label="API p95"
-            value="~10ms"
-            description="Latest observed control-plane latency."
-          />
-
-          <MetricCard
-            label="Telemetry"
-            value="Prometheus"
-            description="SLOs, alerts and execution telemetry."
+            label={t("landing.observe.metrics.telemetry")}
+            value={t("landing.observe.metrics.prometheus")}
+            description={t("landing.observe.metrics.prometheus-text")}
             accent
           />
         </div>

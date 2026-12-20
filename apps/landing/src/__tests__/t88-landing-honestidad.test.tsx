@@ -8,6 +8,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import enJson from '@/i18n/messages/en.json';
 import esJson from '@/i18n/messages/es.json';
 import LandingV2 from '@/components/landing/LandingV2';
+import Observe from '@/components/landing/Observe';
 import { renderWithI18n } from './render-with-i18n';
 
 // El selector de idioma vive en la cabecera de la landing y usa `useRouter`.
@@ -33,6 +34,11 @@ const T1: Record<Locale, string> = {
 const T2: Record<Locale, string> = {
   es: 'Conexión con WhatsApp Cloud API de Meta.',
   en: "Connect to Meta's WhatsApp Cloud API.",
+};
+
+const T3: Record<Locale, string> = {
+  es: 'SLOs y alertas con Prometheus.',
+  en: 'SLOs and alerts with Prometheus.',
 };
 
 /** Badge existente de Desarrolladores para n8n, MCP y Embeds (A2). */
@@ -73,6 +79,20 @@ beforeAll(() => {
       removeEventListener: () => {},
       dispatchEvent: () => false,
     }),
+  });
+});
+
+describe('A3 · observabilidad (T3)', () => {
+  it('6 · Observe no renderiza «100%», «~10ms» ni «p95»; sí renderiza T3', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<Observe />, locale);
+      const text = visibleText(container);
+      for (const forbidden of ['100%', '~10ms', 'p95']) {
+        expect(text, `${locale} · ${forbidden}`).not.toContain(forbidden);
+      }
+      expect(text, locale).toContain(T3[locale]);
+      unmount();
+    }
   });
 });
 
