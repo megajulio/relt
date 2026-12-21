@@ -206,25 +206,11 @@ export default function Developers() {
             const active = selectedId === item.id;
             const isRoadmap = item.state === 'Roadmap';
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedId(item.id)}
-                disabled={isRoadmap}
-                aria-pressed={active}
-                className={[
-                  'group rounded-2xl border p-6 text-left',
-                  `${MOTION} duration-300`,
-                  FOCUS_RING,
-                  isRoadmap
-                    ? 'cursor-default border-white/10 bg-slate-900/40 opacity-80'
-                    : active
-                      ? 'border-blue-400/40 bg-blue-400/[0.055] -translate-y-1 shadow-[0_18px_60px_rgba(37,99,235,0.08)]'
-                      : 'border-white/10 bg-slate-900/60 hover:-translate-y-1 hover:border-blue-400/25 hover:bg-slate-900',
-                  'motion-reduce:transform-none motion-reduce:transition-none',
-                ].join(' ')}
-              >
+            // ORDEN-90 · F4 — una capacidad en roadmap NO es interactiva: se
+            // anuncia con el `StateBadge` y no lleva `opacity` que baje el
+            // contraste del texto (antes era un `button disabled` con `opacity-80`).
+            const content = (
+              <>
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="text-lg font-semibold text-white">
                     {t(item.titleKey)}
@@ -267,6 +253,37 @@ export default function Developers() {
                     {t("landing.developers.coming-in-the-developer-platform")}
                   </div>
                 )}
+              </>
+            );
+
+            if (isRoadmap) {
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-2xl border border-white/10 bg-slate-900/40 p-6 text-left"
+                >
+                  {content}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedId(item.id)}
+                aria-pressed={active}
+                className={[
+                  'group rounded-2xl border p-6 text-left',
+                  `${MOTION} duration-300`,
+                  FOCUS_RING,
+                  active
+                    ? 'border-blue-400/40 bg-blue-400/[0.055] -translate-y-1 shadow-[0_18px_60px_rgba(37,99,235,0.08)]'
+                    : 'border-white/10 bg-slate-900/60 hover:-translate-y-1 hover:border-blue-400/25 hover:bg-slate-900',
+                  'motion-reduce:transform-none motion-reduce:transition-none',
+                ].join(' ')}
+              >
+                {content}
               </button>
             );
           })}

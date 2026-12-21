@@ -138,3 +138,63 @@ describe('F3 · textos alt', () => {
     }
   });
 });
+
+
+describe('F4 · estados disabled', () => {
+  /** Títulos de n8n, MCP y Embeds en el idioma activo. */
+  const roadmapTitles = (locale: Locale) =>
+    ['n8n', 'mcp', 'embeds'].map((id) => CATALOG[locale][`landing.developers.${id}.title`]);
+
+  /** Las tarjetas del selector de capacidades (hijos de su grilla). */
+  function selectorCards(container: HTMLElement, locale: Locale): HTMLElement[] {
+    const grid = container.querySelector('#developers div.mt-12.grid');
+    expect(grid, `${locale}: grilla del selector`).not.toBeNull();
+    return Array.from((grid as HTMLElement).children) as HTMLElement[];
+  }
+
+  /** La tarjeta de n8n, MCP o Embeds, localizada por su título traducido. */
+  function roadmapCards(container: HTMLElement, locale: Locale): HTMLElement[] {
+    const cards = selectorCards(container, locale);
+    return roadmapTitles(locale).map((title) => {
+      const card = cards.find((el) => (el.textContent ?? '').includes(title));
+      expect(card, `${locale}: tarjeta de ${title}`).toBeDefined();
+      return card as HTMLElement;
+    });
+  }
+
+  it('4 · n8n, MCP y Embeds no son button, no tienen disabled ni opacity, y muestran su badge', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const badge = CATALOG[locale]['landing.developers.state.roadmap'];
+
+      for (const card of roadmapCards(container, locale)) {
+        const label = `${locale}: ${card.tagName.toLowerCase()} ${(card.textContent ?? '').slice(0, 20)}`;
+        expect(card.tagName.toLowerCase(), label).not.toBe('button');
+        expect(card.hasAttribute('disabled'), label).toBe(false);
+        expect(card.getAttribute('aria-pressed'), label).toBeNull();
+        expect(classesOf(card).join(' '), label).not.toContain('opacity-');
+        expect(card.textContent ?? '', label).toContain(badge);
+        // Ni el texto de la tarjeta puede quedar atenuado por un `opacity-*`.
+        const faded = Array.from(card.querySelectorAll('*')).filter((el) =>
+          classesOf(el).some((token) => token.startsWith('opacity-') && token !== 'opacity-100'),
+        );
+        expect(faded.map((el) => el.tagName), label).toEqual([]);
+      }
+
+      // Las tarjetas interactivas siguen siendo botones con aria-pressed.
+      const interactive = ['api', 'webhooks', 'sdk'].map(
+        (id) => CATALOG[locale][`landing.developers.${id}.title`],
+      );
+      for (const title of interactive) {
+        const heading = Array.from(container.querySelectorAll('#developers h3')).find(
+          (h) => (h.textContent ?? '').trim() === title,
+        );
+        expect(heading, `${locale}: ${title}`).toBeDefined();
+        const card = heading!.closest('button');
+        expect(card, `${locale}: ${title} sigue siendo button`).not.toBeNull();
+        expect(card!.getAttribute('aria-pressed'), `${locale}: ${title}`).not.toBeNull();
+      }
+      unmount();
+    }
+  });
+});
