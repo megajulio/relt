@@ -5,9 +5,11 @@
  * por la interfaz pública: el render de la landing y el catálogo.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { fireEvent } from '@testing-library/react';
 import enJson from '@/i18n/messages/en.json';
 import esJson from '@/i18n/messages/es.json';
 import LandingV2 from '@/components/landing/LandingV2';
+import Observe from '@/components/landing/Observe';
 import { renderWithI18n } from './render-with-i18n';
 
 // El selector de idioma vive en la cabecera de la landing y usa `useRouter`.
@@ -250,6 +252,57 @@ describe('F2 · contraste del texto chico', () => {
         expect(classes, `${locale}: ${badge.textContent}`).not.toContain('text-slate-500');
         expect(classes, `${locale}: ${badge.textContent}`).not.toContain('text-slate-600');
       }
+      unmount();
+    }
+  });
+});
+
+describe('ANEXO-90-A · dos textos de Observar', () => {
+  /** A1 · el texto aprobado del detalle del paso «Resultado». */
+  const A1: Record<Locale, string> = {
+    es: 'La ejecución de ejemplo produjo un identificador de cotización.',
+    en: 'The example run produced a quotation identifier.',
+  };
+
+  it('7 · el detalle del paso Resultado es A1 y Observar no afirma una ejecución real', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<Observe />, locale);
+
+      const resultButton = Array.from(container.querySelectorAll('button')).find((button) =>
+        (button.textContent ?? '').includes('COT-2026-000052'),
+      );
+      expect(resultButton, `${locale}: paso Resultado`).toBeDefined();
+      fireEvent.click(resultButton as HTMLElement);
+
+      expect(CATALOG[locale]['landing.observe.result.detail'], `${locale}: catálogo`).toBe(
+        A1[locale],
+      );
+      expect(container.textContent ?? '', `${locale}: detalle en el render`).toContain(A1[locale]);
+
+      const text = container.textContent ?? '';
+      for (const forbidden of ['resultado real', 'real execution', 'ejecución real']) {
+        expect(text.toLowerCase(), `${locale}: ${forbidden}`).not.toContain(forbidden);
+      }
+      expect(/\breal\b/i.test(text), `${locale}: «real»`).toBe(false);
+      unmount();
+    }
+  });
+
+  it('8 · el badge de Observar dice lo mismo que el cierre de la demo del hero', () => {
+    for (const locale of LOCALES) {
+      expect(CATALOG[locale]['landing.observe.complete'], `${locale}: catálogo`).toBe(
+        CATALOG[locale]['landing.demo.state.completed'],
+      );
+      expect(CATALOG[locale]['landing.observe.complete'], `${locale}: valor aprobado`).toBe(
+        locale === 'es' ? 'Completado' : 'Completed',
+      );
+
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const observe = container.querySelector('#observe');
+      expect(observe, `${locale}: #observe`).not.toBeNull();
+      expect(observe?.textContent ?? '', `${locale}: badge`).toContain(
+        CATALOG[locale]['landing.demo.state.completed'],
+      );
       unmount();
     }
   });

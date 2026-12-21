@@ -522,7 +522,7 @@
   "landing.observe.quote.label": "Herramienta",
   "landing.observe.quote.detail": "El Agente creó la cotización con el producto elegido y la cantidad pedida.",
   "landing.observe.result.label": "Resultado",
-  "landing.observe.result.detail": "Un resultado real de ejecución produjo un identificador de cotización guardado.",
+  "landing.observe.result.detail": "La ejecución de ejemplo produjo un identificador de cotización.",
   "landing.observe.response.label": "Respuesta",
   "landing.observe.response.detail": "El Agente generó la respuesta para el cliente después de ejecutar las herramientas.",
   "landing.demo.state.active": "Activo",
