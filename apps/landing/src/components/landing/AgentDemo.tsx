@@ -359,13 +359,13 @@ export default function AgentDemo() {
                       >
                         {t(s.titleKey)}
                       </span>
-                      <span className={`shrink-0 text-[11px] transition-colors duration-300 ${state === 'pending' ? 'text-slate-400' : 'text-slate-400'}`}>
+                      <span className={`shrink-0 text-[11px] transition-colors duration-300 ${state === 'pending' ? 'text-slate-400' : 'text-slate-300'}`}>
                         {state === 'pending' ? '—' : '10:24'}
                       </span>
                     </div>
                     <p
                       className={`mt-0.5 truncate font-mono text-[11px] transition-colors duration-300 ${
-                        state === 'active' ? 'text-blue-300' : state === 'done' ? 'text-slate-400' : 'text-slate-400'
+                        state === 'active' ? 'text-blue-300' : state === 'done' ? 'text-slate-300' : 'text-slate-400'
                       }`}
                     >
                       <AgentIdentifier text={s.detail} />

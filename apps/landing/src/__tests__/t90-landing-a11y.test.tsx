@@ -5,9 +5,10 @@
  * por la interfaz pública: el render de la landing y el catálogo.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import enJson from '@/i18n/messages/en.json';
 import esJson from '@/i18n/messages/es.json';
+import AgentDemo from '@/components/landing/AgentDemo';
 import LandingV2 from '@/components/landing/LandingV2';
 import Observe from '@/components/landing/Observe';
 import { renderWithI18n } from './render-with-i18n';
@@ -308,3 +309,106 @@ describe('ANEXO-90-A · dos textos de Observar', () => {
   });
 });
 
+describe('ANEXO-90-B · B1, B2 y B3', () => {
+  /** Las tarjetas de capacidad de Build (`#agents`): el elemento de B1. */
+  function capabilityCards(container: HTMLElement): HTMLElement[] {
+    const section = container.querySelector('#agents');
+    expect(section, 'sección #agents').not.toBeNull();
+    return Array.from((section as HTMLElement).querySelectorAll<HTMLElement>('button')).filter(
+      (el) => classesOf(el).includes('p-5') && classesOf(el).includes('rounded-2xl'),
+    );
+  }
+
+  it('9 · la tarjeta de capacidad de Build tiene duration-300 y no transition-all', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const cards = capabilityCards(container);
+      expect(cards.length, `${locale}: tarjetas`).toBeGreaterThanOrEqual(6);
+
+      for (const card of cards) {
+        const classes = classesOf(card);
+        expect(classes, `${locale}: duration-300`).toContain('duration-300');
+        expect(classes, `${locale}: transition-all`).not.toContain('transition-all');
+        // Sigue usando la lista explícita de F1, no `transition` ni `transition-all`.
+        expect(
+          classes.some((token) => token.startsWith('transition-[color')),
+          `${locale}: MOTION`,
+        ).toBe(true);
+      }
+      unmount();
+    }
+  });
+
+  /** Avanza `steps` pasos de la animación (900 ms cada uno). */
+  function advance(steps: number) {
+    act(() => {
+      vi.advanceTimersByTime(900 * steps);
+    });
+  }
+
+  /** Los seis `<li>` de la lista de pasos de la demo. */
+  function stepsOf(container: HTMLElement): HTMLElement[] {
+    return Array.from(container.querySelectorAll('#agent-demo ol li')) as HTMLElement[];
+  }
+
+  /** La hora del paso: el `<span>` con `shrink-0` y `text-[11px]` (no el glifo). */
+  function hourOf(li: HTMLElement): HTMLElement {
+    const span = Array.from(li.querySelectorAll('span')).find(
+      (el) => classesOf(el).includes('shrink-0') && classesOf(el).includes('text-[11px]'),
+    );
+    expect(span, 'hora del paso').toBeDefined();
+    return span as HTMLElement;
+  }
+
+  it('10 · la hora del paso hecho y la del pendiente se distinguen', () => {
+    vi.useFakeTimers();
+    try {
+      for (const locale of LOCALES) {
+        const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+        // Paso 2: li0 y li1 hechos, li2 activo, li3.. li5 pendientes.
+        advance(2);
+        const items = stepsOf(container);
+        expect(items.length, `${locale}: pasos`).toBe(6);
+
+        const done = hourOf(items[1]);
+        const pending = hourOf(items[3]);
+
+        expect((done.textContent ?? '').trim(), `${locale}: hora del hecho`).toBe('10:24');
+        expect((pending.textContent ?? '').trim(), `${locale}: hora del pendiente`).toBe('—');
+
+        expect(classesOf(done), `${locale}: hecho`).toContain('text-slate-300');
+        expect(classesOf(pending), `${locale}: pendiente`).toContain('text-slate-400');
+        expect(classesOf(done).join(' '), `${locale}: distintas`).not.toBe(
+          classesOf(pending).join(' '),
+        );
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('11 · el detalle del paso hecho, del activo y del pendiente', () => {
+    vi.useFakeTimers();
+    try {
+      for (const locale of LOCALES) {
+        const { container, unmount } = renderWithI18n(<AgentDemo />, locale);
+        advance(2);
+        const items = stepsOf(container);
+
+        const detailOf = (li: HTMLElement) => {
+          const paragraph = li.querySelector('p');
+          expect(paragraph, 'detalle del paso').not.toBeNull();
+          return paragraph as HTMLElement;
+        };
+
+        expect(classesOf(detailOf(items[1])), `${locale}: hecho`).toContain('text-slate-300');
+        expect(classesOf(detailOf(items[2])), `${locale}: activo`).toContain('text-blue-300');
+        expect(classesOf(detailOf(items[3])), `${locale}: pendiente`).toContain('text-slate-400');
+        unmount();
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
