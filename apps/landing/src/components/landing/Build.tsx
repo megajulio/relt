@@ -2,6 +2,24 @@
 
 import { useMemo, useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
+
+/**
+ * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
+ * Obfuscation no reescriba el identificador `nombre@versión`. El texto visible
+ * queda idéntico.
+ */
+function AgentIdentifier({ text }: { text: string }) {
+  const [name, ...version] = text.split('@');
+  if (version.length === 0) return <>{text}</>;
+  return (
+    <>
+      {name}
+      <span>@</span>
+      {version.join('@')}
+    </>
+  );
+}
 
 // Orden #62 · ANEXO-62-A (D3): los datos de módulo guardan claves del catálogo;
 // el texto se resuelve en el render con `t()` (`example` es técnico, no se traduce).
@@ -110,8 +128,11 @@ const categoryStyles = {
   },
 } as const;
 
-const TREE_FOCUS =
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020817]';
+/**
+ * ORDEN-90 · F1 — el foco del árbol sale de la definición única de `focus.ts`
+ * (antes era un `focus:outline-none` con un `ring` parcial).
+ */
+const TREE_FOCUS = FOCUS_RING;
 
 function ArchitectureTree({
   selectedKey,
@@ -148,7 +169,7 @@ function ArchitectureTree({
           />
           <div
             className={`text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-              activeCat === 'intelligence' ? 'text-blue-400 font-semibold' : 'text-slate-500'
+              activeCat === 'intelligence' ? 'text-blue-400 font-semibold' : 'text-slate-400'
             }`}
           >
             {t("landing.build.intelligence")}
@@ -164,7 +185,7 @@ function ArchitectureTree({
                   type="button"
                   onClick={() => onSelect(item.key)}
                   className={[
-                    'block w-full rounded-md px-2 py-1 text-left transition-all duration-200',
+                    'block w-full rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
                     TREE_FOCUS,
                     active
                       ? 'bg-blue-400/10 text-blue-300'
@@ -172,7 +193,7 @@ function ArchitectureTree({
                   ].join(' ')}
                   aria-pressed={active}
                 >
-                  <span className="mr-2 text-slate-600">└</span>
+                  <span className="mr-2 text-slate-400">└</span>
                   {t(item.titleKey)}
                 </button>
               );
@@ -189,7 +210,7 @@ function ArchitectureTree({
           />
           <div
             className={`text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-              activeCat === 'action' ? 'text-violet-300 font-semibold' : 'text-slate-500'
+              activeCat === 'action' ? 'text-violet-300 font-semibold' : 'text-slate-400'
             }`}
           >
             {t("landing.build.action")}
@@ -198,7 +219,7 @@ function ArchitectureTree({
             type="button"
             onClick={() => onSelect('tools')}
             className={[
-              'mt-3 block w-full rounded-md px-2 py-1 text-left transition-all duration-200',
+              'mt-3 block w-full rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
               TREE_FOCUS,
               selectedKey === 'tools'
                 ? 'bg-violet-400/10 text-violet-300'
@@ -206,7 +227,7 @@ function ArchitectureTree({
             ].join(' ')}
             aria-pressed={selectedKey === 'tools'}
           >
-            <span className="mr-2 text-slate-600">└</span>
+            <span className="mr-2 text-slate-400">└</span>
             {t("landing.build.tools")}
           </button>
         </div>
@@ -220,7 +241,7 @@ function ArchitectureTree({
           />
           <div
             className={`text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-              activeCat === 'control' ? 'text-amber-300 font-semibold' : 'text-slate-500'
+              activeCat === 'control' ? 'text-amber-300 font-semibold' : 'text-slate-400'
             }`}
           >
             {t("landing.build.control")}
@@ -229,7 +250,7 @@ function ArchitectureTree({
             type="button"
             onClick={() => onSelect('policies')}
             className={[
-              'mt-3 block w-full rounded-md px-2 py-1 text-left transition-all duration-200',
+              'mt-3 block w-full rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
               TREE_FOCUS,
               selectedKey === 'policies'
                 ? 'bg-amber-400/10 text-amber-300'
@@ -237,7 +258,7 @@ function ArchitectureTree({
             ].join(' ')}
             aria-pressed={selectedKey === 'policies'}
           >
-            <span className="mr-2 text-slate-600">└</span>
+            <span className="mr-2 text-slate-400">└</span>
             {t("landing.build.policies")}
           </button>
         </div>
@@ -253,7 +274,7 @@ function ArchitectureTree({
             type="button"
             onClick={() => onSelect('execution')}
             className={[
-              'group flex w-full items-center gap-2 rounded-md px-2 py-1 text-left transition-all duration-200',
+              'group flex w-full items-center gap-2 rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
               TREE_FOCUS,
               selectedKey === 'execution'
                 ? 'bg-blue-400/10 text-blue-200'
@@ -272,7 +293,7 @@ function ArchitectureTree({
             />
             {t("landing.build.execution")}
           </button>
-          <p className="mt-2 font-sans text-xs leading-5 text-slate-500">
+          <p className="mt-2 font-sans text-xs leading-5 text-slate-400">
             {t("landing.build.the-observable-runtime-where-the-agent-turns-context-int")}
           </p>
         </div>
@@ -281,7 +302,7 @@ function ArchitectureTree({
       <div key={selectedItem.key} className="animate-flow-in mt-6 border-t border-white/10 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-slate-600">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-slate-400">
               {t("landing.build.selected-capability")}
             </p>
             <p className="mt-1 font-sans text-sm font-semibold text-white">
@@ -289,10 +310,10 @@ function ArchitectureTree({
             </p>
           </div>
           <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1 font-mono text-[10px] text-blue-300">
-            {selectedItem.example}
+            <AgentIdentifier text={selectedItem.example} />
           </span>
         </div>
-        <p className="mt-3 font-sans text-xs leading-5 text-slate-500">
+        <p className="mt-3 font-sans text-xs leading-5 text-slate-400">
           {t(selectedItem.detailKey)}
         </p>
       </div>
@@ -322,8 +343,10 @@ function CapabilityCard({
       aria-pressed={active}
       className={[
         'group relative rounded-2xl border p-5 text-left',
-        'transition-all duration-300',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020817]',
+        MOTION,
+        'duration-300',
+        'active:translate-y-0',
+        FOCUS_RING,
         active
           ? `${styles.activeBorder} ${styles.activeBackground} -translate-y-1`
           : 'border-white/10 bg-slate-900/60 hover:-translate-y-1 hover:border-white/15 hover:bg-slate-900',
@@ -376,9 +399,9 @@ function CapabilityCard({
           active ? 'border-white/10 bg-black/25' : 'border-white/10 bg-black/20',
         ].join(' ')}
       >
-        <span className="text-slate-600">{t("landing.build.example")}</span>{' '}
+        <span className="text-slate-400">{t("landing.build.example")}</span>{' '}
         <span className={active || isExecution ? 'text-blue-300' : 'text-slate-300'}>
-          {item.example}
+          <AgentIdentifier text={item.example} />
         </span>
       </div>
     </button>
@@ -425,7 +448,7 @@ export default function Build() {
 
         </div>
 
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-slate-500">
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-slate-400">
           <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
           {t("landing.build.click-a-capability-to-explore")}
         </div>
@@ -452,7 +475,7 @@ export default function Build() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
           <span
             className={
               getGroupForItem(selectedItem).key === 'intelligence'
@@ -462,7 +485,7 @@ export default function Build() {
           >
             {t("landing.build.intelligence-2")}
           </span>
-          <span className="text-slate-700">→</span>
+          <span className="text-slate-400">→</span>
           <span
             className={
               getGroupForItem(selectedItem).key === 'action'
@@ -472,7 +495,7 @@ export default function Build() {
           >
             {t("landing.build.action-2")}
           </span>
-          <span className="text-slate-700">→</span>
+          <span className="text-slate-400">→</span>
           <span
             className={
               getGroupForItem(selectedItem).key === 'control'
@@ -482,7 +505,7 @@ export default function Build() {
           >
             {t("landing.build.control-2")}
           </span>
-          <span className="text-slate-700">→</span>
+          <span className="text-slate-400">→</span>
           <span
             className={
               getGroupForItem(selectedItem).key === 'execution'

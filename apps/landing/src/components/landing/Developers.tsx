@@ -2,13 +2,15 @@
 
 import { useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { StateBadge, type DeveloperState } from './StateBadge';
+import { FOCUS_RING, MOTION } from './focus';
 
 type DeveloperItem = {
   /** Identificador estable (clave de `developerExamples`); no se muestra. */
   id: string;
   /** Claves del catálogo: el texto se resuelve con `t()`. */
   titleKey: string;
-  state: 'Available' | 'Preview' | 'Roadmap';
+  state: DeveloperState;
   textKey: string;
 };
 
@@ -160,30 +162,6 @@ Customer`,
   },
 };
 
-function StateBadge({
-  state,
-}: {
-  state: DeveloperItem['state'];
-}) {
-  const t = useT();
-  const styles = {
-    Available:
-      'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
-    Preview:
-      'border-blue-400/20 bg-blue-400/10 text-blue-300',
-    Roadmap:
-      'border-white/10 bg-white/[0.02] text-slate-500',
-  };
-
-  return (
-    <span
-      className={`rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] ${styles[state]}`}
-    >
-      {t('landing.developers.state.' + state.toLowerCase())}
-    </span>
-  );
-}
-
 export default function Developers() {
   const t = useT();
   const [selectedId, setSelectedId] = useState('API');
@@ -228,25 +206,11 @@ export default function Developers() {
             const active = selectedId === item.id;
             const isRoadmap = item.state === 'Roadmap';
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedId(item.id)}
-                disabled={isRoadmap}
-                aria-pressed={active}
-                className={[
-                  'group rounded-2xl border p-6 text-left',
-                  'transition-all duration-300',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50',
-                  isRoadmap
-                    ? 'cursor-default border-white/10 bg-slate-900/40 opacity-80'
-                    : active
-                      ? 'border-blue-400/40 bg-blue-400/[0.055] -translate-y-1 shadow-[0_18px_60px_rgba(37,99,235,0.08)]'
-                      : 'border-white/10 bg-slate-900/60 hover:-translate-y-1 hover:border-blue-400/25 hover:bg-slate-900',
-                  'motion-reduce:transform-none motion-reduce:transition-none',
-                ].join(' ')}
-              >
+            // ORDEN-90 · F4 — una capacidad en roadmap NO es interactiva: se
+            // anuncia con el `StateBadge` y no lleva `opacity` que baje el
+            // contraste del texto (antes era un `button disabled` con `opacity-80`).
+            const content = (
+              <>
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="text-lg font-semibold text-white">
                     {t(item.titleKey)}
@@ -277,7 +241,7 @@ export default function Developers() {
                       'mt-5 text-xs font-semibold transition-colors',
                       active
                         ? 'text-blue-300'
-                        : 'text-slate-600 group-hover:text-slate-400',
+                        : 'text-slate-400 group-hover:text-slate-200',
                     ].join(' ')}
                   >
                     {active ? 'Selected →' : 'Explore →'}
@@ -285,10 +249,42 @@ export default function Developers() {
                 )}
 
                 {isRoadmap && (
-                  <div className="mt-5 text-[11px] uppercase tracking-[0.12em] text-slate-600">
+                  <div className="mt-5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
                     {t("landing.developers.coming-in-the-developer-platform")}
                   </div>
                 )}
+              </>
+            );
+
+            if (isRoadmap) {
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-2xl border border-white/10 bg-slate-900/40 p-6 text-left"
+                >
+                  {content}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedId(item.id)}
+                aria-pressed={active}
+                className={[
+                  'group rounded-2xl border p-6 text-left',
+                  `${MOTION} duration-300`,
+                  'active:translate-y-0',
+                  FOCUS_RING,
+                  active
+                    ? 'border-blue-400/40 bg-blue-400/[0.055] -translate-y-1 shadow-[0_18px_60px_rgba(37,99,235,0.08)]'
+                    : 'border-white/10 bg-slate-900/60 hover:-translate-y-1 hover:border-blue-400/25 hover:bg-slate-900',
+                  'motion-reduce:transform-none motion-reduce:transition-none',
+                ].join(' ')}
+              >
+                {content}
               </button>
             );
           })}
@@ -298,7 +294,7 @@ export default function Developers() {
           {/* Panel header */}
           <div className="flex flex-col justify-between gap-3 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-slate-600">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-slate-400">
                 {t("landing.developers.selected-capability")}
               </p>
 
@@ -310,7 +306,7 @@ export default function Developers() {
             <div className="flex items-center gap-3">
               <StateBadge state={selectedItem.state} />
 
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-400">
                 {selectedExample.language}
               </span>
             </div>
@@ -328,7 +324,7 @@ export default function Developers() {
                 {t(selectedExample.descriptionKey)}
               </p>
 
-              <div className="mt-6 space-y-3 text-sm text-slate-500">
+              <div className="mt-6 space-y-3 text-sm text-slate-400">
                 {selectedExample.highlights.map((h, i) => (
                   <div key={h} className="flex items-center gap-3">
                     <span
@@ -349,10 +345,10 @@ export default function Developers() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                   </div>
-                  <span className="text-xs text-slate-600">{t("landing.developers.example")}</span>
+                  <span className="text-xs text-slate-400">{t("landing.developers.example")}</span>
                 </div>
 
-                <span className="font-mono text-[10px] text-slate-600">
+                <span className="font-mono text-[10px] text-slate-400">
                   {selectedExample.language}
                 </span>
               </div>
@@ -368,17 +364,18 @@ export default function Developers() {
         <div className="mt-6">
           <a
             href="#developers"
-            className="
+            className={`
               inline-flex
               items-center
               gap-2
               text-sm
               font-semibold
               text-blue-300
-              transition-colors
+              ${MOTION}
               duration-200
-              hover:text-blue-200
-            "
+              hover:text-blue-200 active:text-blue-100
+              ${FOCUS_RING}
+            `}
           >
             {t("landing.developers.explore-the-api")}
             <span aria-hidden="true">→</span>

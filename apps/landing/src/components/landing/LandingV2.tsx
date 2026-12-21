@@ -5,15 +5,25 @@ import AgentDemo from './AgentDemo';
 import Build from './Build';
 import Observe from './Observe';
 import Developers from './Developers';
+import { StateBadge } from './StateBadge';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
+
+/**
+ * ORDEN-90 · F1 — el selector de idioma es un componente **compartido** (lo usa
+ * también `/dashboard`), así que no se toca: el outline entra desde aquí con una
+ * variante arbitraria sobre sus `<button>`, dentro de los archivos permitidos.
+ */
+const SWITCHER_FOCUS =
+  '[&_button:focus-visible]:outline [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-blue-400 [&_button]:transition-[color,background-color,border-color]';
 
 function Nav() {
   const t = useT();
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 lg:px-10">
-        <Link href="/" className="text-2xl font-bold tracking-tight text-white">
+        <Link href="/" className={`text-2xl font-bold tracking-tight text-white ${MOTION} ${FOCUS_RING}`}>
           <img
   src="/images/relt-logo.png"
   alt={t("landing.relt-logo")}
@@ -25,18 +35,18 @@ function Nav() {
         </Link>
 
         <nav className="hidden items-center gap-15 text-sm text-slate-20 md:flex">
-          <a href="#product" className="transition hover:text-white">{t("landing.product")}</a>
-          <a href="#agents" className="transition hover:text-white">{t("landing.agents")}</a>
-          <a href="#developers" className="transition hover:text-white">{t("landing.developers")}</a>
-          <a href="#pricing" className="transition hover:text-white">{t("landing.pricing")}</a>
-          <a href="/login" className="transition hover:text-white">{t("landing.login")}</a>
+          <a href="#product" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.product")}</a>
+          <a href="#agents" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.agents")}</a>
+          <a href="#developers" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.developers")}</a>
+          <a href="#pricing" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.pricing")}</a>
+          <a href="/login" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.login")}</a>
         </nav>
 
         <div className="flex items-center gap-4">
-          <LanguageSwitcher />
+          <LanguageSwitcher className={SWITCHER_FOCUS} />
           <a
             href="/register"
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+            className={`rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
           >
             {t("landing.start-free")}
           </a>
@@ -75,20 +85,20 @@ function Hero() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="/register"
-                className="rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
+                className={`rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
               >
                 {t("landing.start-free")}
               </a>
 
               <a
                 href="#demo"
-                className="rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/5"
+                className={`rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-slate-200 ${MOTION} hover:border-white/30 hover:bg-white/5 active:bg-white/10 ${FOCUS_RING}`}
               >
                 {t("landing.see-it-in-action")}
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-500">
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-400">
               <span>{t("landing.sandbox-available")}</span>
               <span>{t("landing.meta-production-ready")}</span>
               <span>{t("landing.provider-agnostic-agents")}</span>
@@ -148,7 +158,7 @@ function Hero() {
             </h2>
 
             <p className="mt-5 text-lg leading-8 text-slate-400">
-              {t("landing.test-your-agents-quickly-then-connect-real-business-numb")}
+              {t("landing.test-your-agents-quickly-in-the-sandbox")}
             </p>
           </div>
 
@@ -156,24 +166,12 @@ function Hero() {
           <div className="flex justify-center shrink-0 mt-8 lg:mt-0">
             <img
               src="/images/logo_celN.png"
-              alt={t("landing.relt-logo")}
+              alt={t("landing.connect.robot-alt")}
               width={350}
               height={350}
               className="w-full max-w-[300px] lg:max-w-[400px] h-auto object-contain"
             />
           </div>
-
-
-          <div className="flex justify-center shrink-0 mt-8 lg:mt-0">
-            <img
-              src="/images/meta.png"
-              alt={t("landing.relt-logo")}
-              width={350}
-              height={350}
-              className="w-full max-w-[300px] lg:max-w-[400px] h-auto object-contain"
-            />
-          </div>
-
 
         </div>
 
@@ -279,17 +277,18 @@ function Hero() {
             <div className="mt-6">
               <a
                 href="/dashboard/sandbox"
-                className="
+                className={`
                   inline-flex
                   items-center
                   gap-2
                   text-sm
                   font-semibold
                   text-blue-300
-                  transition-colors
+                  ${MOTION}
                   duration-200
-                  hover:text-blue-200
-                "
+                  hover:text-blue-200 active:text-blue-100
+                  ${FOCUS_RING}
+                `}
               >
                 {t("landing.start-in-sandbox")}
                 <span
@@ -319,25 +318,25 @@ function Hero() {
               "
             >
               <div>
-                <span className="text-slate-600">{t("landing.agent-2")}</span>{" "}
+                <span className="text-slate-400">{t("landing.agent-2")}</span>{" "}
                 ={" "}
                 <span className="text-blue-300">
-                  {t("landing.sales-assistant-1-1-1")}
+                  {t("landing.sales-assistant")}<span>@</span>{t("landing.sales-assistant-version")}
                 </span>
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.provider")}</span>{" "}
+                <span className="text-slate-400">{t("landing.provider")}</span>{" "}
                 {t("landing.relt")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.mode")}</span>{" "}
+                <span className="text-slate-400">{t("landing.mode")}</span>{" "}
                 {t("landing.sandbox-2")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.status")}</span>{" "}
+                <span className="text-slate-400">{t("landing.status")}</span>{" "}
                 ={" "}
                 <span className="text-emerald-400">
                   {t("landing.connected")}
@@ -368,21 +367,7 @@ function Hero() {
                 {t("landing.production-2")}
               </span>
 
-              <span
-                className="
-                  rounded-full
-                  border border-emerald-400/15
-                  bg-emerald-400/[0.04]
-                  px-3 py-1
-                  text-[11px]
-                  font-medium
-                  uppercase
-                  tracking-wide
-                  text-emerald-300
-                "
-              >
-                {t("landing.go-live")}
-              </span>
+              <StateBadge state="Roadmap" />
             </div>
 
             {/* Title */}
@@ -394,36 +379,6 @@ function Hero() {
             <p className="mt-3 max-w-xl leading-7 text-slate-400">
               {t("landing.connect-real-whatsapp-business-numbers-without-rebuildin")}
             </p>
-
-            {/* CTA */}
-            <div className="mt-6">
-              <a
-                href="/register"
-                className="
-                  inline-flex
-                  items-center
-                  gap-2
-                  text-sm
-                  font-semibold
-                  text-emerald-300
-                  transition-colors
-                  duration-200
-                  hover:text-emerald-200
-                "
-              >
-                {t("landing.connect-meta")}
-                <span
-                  aria-hidden="true"
-                  className="
-                    transition-transform
-                    duration-200
-                    group-hover:translate-x-1
-                  "
-                >
-                  →
-                </span>
-              </a>
-            </div>
 
             {/* Technical evidence */}
             <div
@@ -439,25 +394,25 @@ function Hero() {
               "
             >
               <div>
-                <span className="text-slate-600">{t("landing.agent-2")}</span>{" "}
+                <span className="text-slate-400">{t("landing.agent-2")}</span>{" "}
                 ={" "}
                 <span className="text-blue-300">
-                  {t("landing.sales-assistant-1-1-1")}
+                  {t("landing.sales-assistant")}<span>@</span>{t("landing.sales-assistant-version")}
                 </span>
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.provider")}</span>{" "}
+                <span className="text-slate-400">{t("landing.provider")}</span>{" "}
                 {t("landing.meta")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.mode")}</span>{" "}
+                <span className="text-slate-400">{t("landing.mode")}</span>{" "}
                 {t("landing.production-3")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.status")}</span>{" "}
+                <span className="text-slate-400">{t("landing.status")}</span>{" "}
                 ={" "}
                 <span className="text-emerald-400">
                   {t("landing.authenticated")}
@@ -474,18 +429,18 @@ function Hero() {
             <span className="text-white">{t("landing.no-rebuild")}</span>
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-500">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-400">
             <span>{t("landing.same-skills")}</span>
 
-            <span className="text-slate-700">•</span>
+            <span className="text-slate-400">•</span>
 
             <span>{t("landing.same-tools")}</span>
 
-            <span className="text-slate-700">•</span>
+            <span className="text-slate-400">•</span>
 
             <span>{t("landing.same-runtime")}</span>
 
-            <span className="text-slate-700">•</span>
+            <span className="text-slate-400">•</span>
 
             <span className="text-blue-300">
               {t("landing.different-provider")}
@@ -532,24 +487,15 @@ function Pricing() {
             <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-blue-500/10 blur-3xl" />
 
             <div className="relative">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  {t("landing.developer-trial")}
-                </p>
-
-                <span className="rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-xs font-semibold text-blue-300">
-                  {t("landing.10-days-free")}
-                </span>
-              </div>
-
-              <div className="mt-6 flex items-end gap-2">
+              <div className="flex items-end gap-2">
                 <span className="text-5xl font-semibold tracking-tight text-white">
                   $0
                 </span>
-                <span className="pb-1 text-sm text-slate-500">
-                  {t("landing.for-10-days")}
-                </span>
               </div>
+
+              <p className="mt-2 text-sm leading-6 text-slate-400">
+                {t("landing.free-sandbox-monthly-cap")}
+              </p>
 
               <p className="mt-4 max-w-xl text-sm leading-6 text-slate-400">
                 {t("landing.everything-you-need-to-create-test-and-refine-an-ai-agen")}
@@ -578,14 +524,14 @@ function Pricing() {
               </div>
 
               <div className="mt-7 border-t border-white/10 pt-5">
-                <p className="text-sm leading-6 text-slate-500">
-                  {t("landing.no-billing-during-the-trial-no-credit-card-required")}
+                <p className="text-sm leading-6 text-slate-400">
+                  {t("landing.no-credit-card-required")}
                 </p>
               </div>
 
               <a
                 href="/register"
-                className="mt-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-500"
+                className={`mt-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
               >
                 {t("landing.start-free")}
                 <span aria-hidden="true">→</span>
@@ -594,38 +540,21 @@ function Pricing() {
           </div>
 
           {/* Production */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-left sm:p-9">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
-              {t("landing.production-2")}
-            </p>
+          <article className="rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-left sm:p-9">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
+                {t("landing.production-2")}
+              </p>
 
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">
-              {t("landing.ready-for-a-real-whatsapp-number")}
-            </h3>
+              <StateBadge state="Roadmap" />
+            </div>
 
             <p className="mt-4 text-sm leading-6 text-slate-400">
               {t("landing.keep-the-agent-you-built-in-the-sandbox-and-take-it-to-p")}
             </p>
 
-            <div className="mt-8 space-y-4">
-              {[
-                'Keep the same Agent',
-                'Connect a real WhatsApp number',
-                'Production infrastructure',
-                'Usage-based plans as RELT evolves',
-              ].map((feature) => (
-                <div
-                  key={feature}
-                  className="flex items-start gap-3 text-sm text-slate-300"
-                >
-                  <span className="mt-0.5 text-blue-400">✓</span>
-                  <span>{feature}</span>
-                </div>
-              ))}
-            </div>
-
             <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.02] p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {t("landing.production-plans")}
               </p>
 
@@ -636,12 +565,12 @@ function Pricing() {
 
             <a
               href="#product"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 transition-colors hover:text-blue-200"
+              className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 ${MOTION} hover:text-blue-200 active:text-blue-100 ${FOCUS_RING}`}
             >
               {t("landing.see-how-it-works")}
               <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </article>
         </div>
 
         {/* Bottom message */}
@@ -651,13 +580,13 @@ function Pricing() {
               {t("landing.build-once")}
             </span>
 
-            <span className="hidden text-slate-700 sm:inline">•</span>
+            <span className="hidden text-slate-400 sm:inline">•</span>
 
             <span className="text-sm text-slate-400">
               {t("landing.test-in-the-sandbox")}
             </span>
 
-            <span className="hidden text-slate-700 sm:inline">•</span>
+            <span className="hidden text-slate-400 sm:inline">•</span>
 
             <span className="text-sm text-slate-400">
               {t("landing.take-your-agent-to-production")}
@@ -691,15 +620,15 @@ function FinalCTA() {
           <div className="mt-10">
             <a
               href="/register"
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white transition hover:bg-blue-500"
+              className={`inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
             >
               {t("landing.start-free")}
               <span aria-hidden="true">→</span>
             </a>
           </div>
 
-          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
-            {t("landing.10-days-free-evolution-sandbox-meta-production")}
+          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+            {t("landing.free-sandbox-strip")}
           </p>
         </div>
       </div>
