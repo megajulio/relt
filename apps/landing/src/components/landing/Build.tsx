@@ -344,6 +344,7 @@ function CapabilityCard({
       className={[
         'group relative rounded-2xl border p-5 text-left',
         MOTION,
+        'active:translate-y-0',
         FOCUS_RING,
         active
           ? `${styles.activeBorder} ${styles.activeBackground} -translate-y-1`

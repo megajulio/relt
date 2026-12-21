@@ -198,3 +198,36 @@ describe('F4 · estados disabled', () => {
     }
   });
 });
+describe('F5 · estado active', () => {
+  it('5 · los CTA azules, los enlaces de acción y las tarjetas que se levantan tienen active:', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const items = focusables(container);
+
+      const has = (el: HTMLElement, prefix: string) =>
+        classesOf(el).some((token) => token.startsWith(prefix));
+
+      const ctas = items.filter((el) => classesOf(el).includes('bg-blue-600'));
+      expect(ctas.length, `${locale}: CTA azules`).toBeGreaterThanOrEqual(4);
+      for (const el of ctas) {
+        expect(has(el, 'active:'), `${locale}: CTA ${(el.textContent ?? '').slice(0, 16)}`).toBe(true);
+      }
+
+      const links = items.filter((el) => classesOf(el).includes('hover:text-blue-200'));
+      expect(links.length, `${locale}: enlaces de acción`).toBeGreaterThanOrEqual(3);
+      for (const el of links) {
+        expect(has(el, 'active:'), `${locale}: enlace ${(el.textContent ?? '').slice(0, 16)}`).toBe(
+          true,
+        );
+      }
+
+      const lifting = items.filter((el) => classesOf(el).includes('hover:-translate-y-1'));
+      expect(lifting.length, `${locale}: tarjetas que se levantan`).toBeGreaterThanOrEqual(3);
+      for (const el of lifting) {
+        expect(classesOf(el), `${locale}: active de tarjeta`).toContain('active:translate-y-0');
+      }
+      unmount();
+    }
+  });
+});
+

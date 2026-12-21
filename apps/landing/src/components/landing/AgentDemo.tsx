@@ -413,7 +413,7 @@ export default function AgentDemo() {
               setStep(0);
               setReplayKey((k) => k + 1);
             }}
-            className={`mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 ${MOTION} hover:bg-blue-500/20 ${FOCUS_RING}`}
+            className={`mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 ${MOTION} hover:bg-blue-500/20 active:bg-blue-500/30 ${FOCUS_RING}`}
           >
             {t("landing.demo.play-again")}
           </button>

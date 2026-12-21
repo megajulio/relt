@@ -276,6 +276,7 @@ export default function Developers() {
                 className={[
                   'group rounded-2xl border p-6 text-left',
                   `${MOTION} duration-300`,
+                  'active:translate-y-0',
                   FOCUS_RING,
                   active
                     ? 'border-blue-400/40 bg-blue-400/[0.055] -translate-y-1 shadow-[0_18px_60px_rgba(37,99,235,0.08)]'
@@ -372,7 +373,7 @@ export default function Developers() {
               text-blue-300
               ${MOTION}
               duration-200
-              hover:text-blue-200
+              hover:text-blue-200 active:text-blue-100
               ${FOCUS_RING}
             `}
           >

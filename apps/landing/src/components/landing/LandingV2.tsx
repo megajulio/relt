@@ -46,7 +46,7 @@ function Nav() {
           <LanguageSwitcher className={SWITCHER_FOCUS} />
           <a
             href="/register"
-            className={`rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
+            className={`rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
           >
             {t("landing.start-free")}
           </a>
@@ -85,14 +85,14 @@ function Hero() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="/register"
-                className={`rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
+                className={`rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
               >
                 {t("landing.start-free")}
               </a>
 
               <a
                 href="#demo"
-                className={`rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-slate-200 ${MOTION} hover:border-white/30 hover:bg-white/5 ${FOCUS_RING}`}
+                className={`rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-slate-200 ${MOTION} hover:border-white/30 hover:bg-white/5 active:bg-white/10 ${FOCUS_RING}`}
               >
                 {t("landing.see-it-in-action")}
               </a>
@@ -286,7 +286,7 @@ function Hero() {
                   text-blue-300
                   ${MOTION}
                   duration-200
-                  hover:text-blue-200
+                  hover:text-blue-200 active:text-blue-100
                   ${FOCUS_RING}
                 `}
               >
@@ -531,7 +531,7 @@ function Pricing() {
 
               <a
                 href="/register"
-                className={`mt-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
+                className={`mt-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
               >
                 {t("landing.start-free")}
                 <span aria-hidden="true">→</span>
@@ -565,7 +565,7 @@ function Pricing() {
 
             <a
               href="#product"
-              className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 ${MOTION} hover:text-blue-200 ${FOCUS_RING}`}
+              className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 ${MOTION} hover:text-blue-200 active:text-blue-100 ${FOCUS_RING}`}
             >
               {t("landing.see-how-it-works")}
               <span aria-hidden="true">→</span>
@@ -620,7 +620,7 @@ function FinalCTA() {
           <div className="mt-10">
             <a
               href="/register"
-              className={`inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
+              className={`inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white ${MOTION} hover:bg-blue-500 active:bg-blue-700 ${FOCUS_RING}`}
             >
               {t("landing.start-free")}
               <span aria-hidden="true">→</span>
