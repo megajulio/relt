@@ -104,3 +104,37 @@ describe('F1 · foco visible al instante', () => {
     }
   });
 });
+
+
+describe('F3 · textos alt', () => {
+  /** F3 · los dos `alt` aprobados. */
+  const ALT: Record<Locale, { robot: string; logo: string }> = {
+    es: {
+      robot: 'Robot de RELT sosteniendo un teléfono con mensajes de chat',
+      logo: 'RELT',
+    },
+    en: {
+      robot: 'RELT robot holding a phone with chat messages',
+      logo: 'RELT',
+    },
+  };
+
+  it('3 · el robot tiene su alt propio y el logo del header «RELT», en es y en', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+
+      const robot = container.querySelector('img[src$="logo_celN.png"]');
+      const logo = container.querySelector('img[src$="relt-logo.png"]');
+      expect(robot, `${locale}: robot`).not.toBeNull();
+      expect(logo, `${locale}: logo`).not.toBeNull();
+
+      expect(robot?.getAttribute('alt'), `${locale}: alt del robot`).toBe(ALT[locale].robot);
+      expect(logo?.getAttribute('alt'), `${locale}: alt del logo`).toBe(ALT[locale].logo);
+
+      // La clave del logo de la landing vale «RELT» y la del panel no se toca.
+      expect(CATALOG[locale]['landing.relt-logo'], `${locale}: clave del logo`).toBe('RELT');
+      expect(CATALOG[locale]['dashboard.relt-logo'], `${locale}: clave del panel`).toBeDefined();
+      unmount();
+    }
+  });
+});

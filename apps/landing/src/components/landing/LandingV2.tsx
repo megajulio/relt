@@ -166,7 +166,7 @@ function Hero() {
           <div className="flex justify-center shrink-0 mt-8 lg:mt-0">
             <img
               src="/images/logo_celN.png"
-              alt={t("landing.relt-logo")}
+              alt={t("landing.connect.robot-alt")}
               width={350}
               height={350}
               className="w-full max-w-[300px] lg:max-w-[400px] h-auto object-contain"
