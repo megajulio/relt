@@ -224,7 +224,7 @@ function ExecutionTrace({
                           {t(step.labelKey)}
                         </span>
 
-                        <span className="font-mono text-[10px] text-slate-600">
+                        <span className="font-mono text-[10px] text-slate-400">
                           {step.meta}
                         </span>
                       </span>
@@ -232,7 +232,7 @@ function ExecutionTrace({
                       <span
                         className={[
                           'mt-1 block font-mono text-xs',
-                          active ? 'text-blue-300' : 'text-slate-500',
+                          active ? 'text-blue-300' : 'text-slate-400',
                         ].join(' ')}
                       >
                         <AgentIdentifier text={valueOf(step)} />
@@ -250,7 +250,7 @@ function ExecutionTrace({
             <div>
               <p
                 className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${
-                  kindColor[selectedStep.kind] ?? 'text-slate-600'
+                  kindColor[selectedStep.kind] ?? 'text-slate-400'
                 }`}
               >
                 {t(selectedStep.labelKey)}
@@ -270,7 +270,7 @@ function ExecutionTrace({
             <div className="space-y-2">
               {selectedStep.facts.map((fact) => (
                 <div key={fact.k} className="flex items-center justify-between gap-4 text-xs">
-                  <span className="text-slate-600">{fact.k}</span>
+                  <span className="text-slate-400">{fact.k}</span>
                   <span className="text-right font-mono text-slate-300">{fact.v}</span>
                 </div>
               ))}
@@ -279,7 +279,7 @@ function ExecutionTrace({
 
           <p className="mt-5 text-sm leading-6 text-slate-400">{t(selectedStep.detailKey)}</p>
 
-          <div className="mt-6 flex items-center gap-2 text-xs text-slate-500">
+          <div className="mt-6 flex items-center gap-2 text-xs text-slate-400">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
             {t("landing.observe.traced-by-relt-agent-execution")}
           </div>
@@ -290,11 +290,11 @@ function ExecutionTrace({
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-mono text-[11px] uppercase tracking-[0.14em] sm:flex-nowrap">
           {executionSteps.map((step, index) => (
             <span key={step.id} className="flex items-center gap-3">
-              <span className={selectedId === step.id ? 'text-blue-300' : 'text-slate-600'}>
+              <span className={selectedId === step.id ? 'text-blue-300' : 'text-slate-400'}>
                 {t(step.labelKey)}
               </span>
 
-              {index < executionSteps.length - 1 && <span className="text-slate-700">→</span>}
+              {index < executionSteps.length - 1 && <span className="text-slate-400">→</span>}
             </span>
           ))}
         </div>
@@ -329,7 +329,7 @@ function MetricCard({
         motion-reduce:transition-none
       "
     >
-      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
         {label}
       </div>
 

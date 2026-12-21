@@ -169,7 +169,7 @@ function ArchitectureTree({
           />
           <div
             className={`text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-              activeCat === 'intelligence' ? 'text-blue-400 font-semibold' : 'text-slate-500'
+              activeCat === 'intelligence' ? 'text-blue-400 font-semibold' : 'text-slate-400'
             }`}
           >
             {t("landing.build.intelligence")}
@@ -193,7 +193,7 @@ function ArchitectureTree({
                   ].join(' ')}
                   aria-pressed={active}
                 >
-                  <span className="mr-2 text-slate-600">└</span>
+                  <span className="mr-2 text-slate-400">└</span>
                   {t(item.titleKey)}
                 </button>
               );
@@ -210,7 +210,7 @@ function ArchitectureTree({
           />
           <div
             className={`text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-              activeCat === 'action' ? 'text-violet-300 font-semibold' : 'text-slate-500'
+              activeCat === 'action' ? 'text-violet-300 font-semibold' : 'text-slate-400'
             }`}
           >
             {t("landing.build.action")}
@@ -227,7 +227,7 @@ function ArchitectureTree({
             ].join(' ')}
             aria-pressed={selectedKey === 'tools'}
           >
-            <span className="mr-2 text-slate-600">└</span>
+            <span className="mr-2 text-slate-400">└</span>
             {t("landing.build.tools")}
           </button>
         </div>
@@ -241,7 +241,7 @@ function ArchitectureTree({
           />
           <div
             className={`text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 ${
-              activeCat === 'control' ? 'text-amber-300 font-semibold' : 'text-slate-500'
+              activeCat === 'control' ? 'text-amber-300 font-semibold' : 'text-slate-400'
             }`}
           >
             {t("landing.build.control")}
@@ -258,7 +258,7 @@ function ArchitectureTree({
             ].join(' ')}
             aria-pressed={selectedKey === 'policies'}
           >
-            <span className="mr-2 text-slate-600">└</span>
+            <span className="mr-2 text-slate-400">└</span>
             {t("landing.build.policies")}
           </button>
         </div>
@@ -293,7 +293,7 @@ function ArchitectureTree({
             />
             {t("landing.build.execution")}
           </button>
-          <p className="mt-2 font-sans text-xs leading-5 text-slate-500">
+          <p className="mt-2 font-sans text-xs leading-5 text-slate-400">
             {t("landing.build.the-observable-runtime-where-the-agent-turns-context-int")}
           </p>
         </div>
@@ -302,7 +302,7 @@ function ArchitectureTree({
       <div key={selectedItem.key} className="animate-flow-in mt-6 border-t border-white/10 pt-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-slate-600">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-slate-400">
               {t("landing.build.selected-capability")}
             </p>
             <p className="mt-1 font-sans text-sm font-semibold text-white">
@@ -313,7 +313,7 @@ function ArchitectureTree({
             <AgentIdentifier text={selectedItem.example} />
           </span>
         </div>
-        <p className="mt-3 font-sans text-xs leading-5 text-slate-500">
+        <p className="mt-3 font-sans text-xs leading-5 text-slate-400">
           {t(selectedItem.detailKey)}
         </p>
       </div>
@@ -398,7 +398,7 @@ function CapabilityCard({
           active ? 'border-white/10 bg-black/25' : 'border-white/10 bg-black/20',
         ].join(' ')}
       >
-        <span className="text-slate-600">{t("landing.build.example")}</span>{' '}
+        <span className="text-slate-400">{t("landing.build.example")}</span>{' '}
         <span className={active || isExecution ? 'text-blue-300' : 'text-slate-300'}>
           <AgentIdentifier text={item.example} />
         </span>
@@ -447,7 +447,7 @@ export default function Build() {
 
         </div>
 
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-slate-500">
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-slate-400">
           <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
           {t("landing.build.click-a-capability-to-explore")}
         </div>
@@ -474,7 +474,7 @@ export default function Build() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
+        <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
           <span
             className={
               getGroupForItem(selectedItem).key === 'intelligence'
@@ -484,7 +484,7 @@ export default function Build() {
           >
             {t("landing.build.intelligence-2")}
           </span>
-          <span className="text-slate-700">→</span>
+          <span className="text-slate-400">→</span>
           <span
             className={
               getGroupForItem(selectedItem).key === 'action'
@@ -494,7 +494,7 @@ export default function Build() {
           >
             {t("landing.build.action-2")}
           </span>
-          <span className="text-slate-700">→</span>
+          <span className="text-slate-400">→</span>
           <span
             className={
               getGroupForItem(selectedItem).key === 'control'
@@ -504,7 +504,7 @@ export default function Build() {
           >
             {t("landing.build.control-2")}
           </span>
-          <span className="text-slate-700">→</span>
+          <span className="text-slate-400">→</span>
           <span
             className={
               getGroupForItem(selectedItem).key === 'execution'

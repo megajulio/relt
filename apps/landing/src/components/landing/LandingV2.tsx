@@ -98,7 +98,7 @@ function Hero() {
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-500">
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-400">
               <span>{t("landing.sandbox-available")}</span>
               <span>{t("landing.meta-production-ready")}</span>
               <span>{t("landing.provider-agnostic-agents")}</span>
@@ -318,7 +318,7 @@ function Hero() {
               "
             >
               <div>
-                <span className="text-slate-600">{t("landing.agent-2")}</span>{" "}
+                <span className="text-slate-400">{t("landing.agent-2")}</span>{" "}
                 ={" "}
                 <span className="text-blue-300">
                   {t("landing.sales-assistant")}<span>@</span>{t("landing.sales-assistant-version")}
@@ -326,17 +326,17 @@ function Hero() {
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.provider")}</span>{" "}
+                <span className="text-slate-400">{t("landing.provider")}</span>{" "}
                 {t("landing.relt")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.mode")}</span>{" "}
+                <span className="text-slate-400">{t("landing.mode")}</span>{" "}
                 {t("landing.sandbox-2")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.status")}</span>{" "}
+                <span className="text-slate-400">{t("landing.status")}</span>{" "}
                 ={" "}
                 <span className="text-emerald-400">
                   {t("landing.connected")}
@@ -394,7 +394,7 @@ function Hero() {
               "
             >
               <div>
-                <span className="text-slate-600">{t("landing.agent-2")}</span>{" "}
+                <span className="text-slate-400">{t("landing.agent-2")}</span>{" "}
                 ={" "}
                 <span className="text-blue-300">
                   {t("landing.sales-assistant")}<span>@</span>{t("landing.sales-assistant-version")}
@@ -402,17 +402,17 @@ function Hero() {
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.provider")}</span>{" "}
+                <span className="text-slate-400">{t("landing.provider")}</span>{" "}
                 {t("landing.meta")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.mode")}</span>{" "}
+                <span className="text-slate-400">{t("landing.mode")}</span>{" "}
                 {t("landing.production-3")}
               </div>
 
               <div>
-                <span className="text-slate-600">{t("landing.status")}</span>{" "}
+                <span className="text-slate-400">{t("landing.status")}</span>{" "}
                 ={" "}
                 <span className="text-emerald-400">
                   {t("landing.authenticated")}
@@ -429,18 +429,18 @@ function Hero() {
             <span className="text-white">{t("landing.no-rebuild")}</span>
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-500">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-400">
             <span>{t("landing.same-skills")}</span>
 
-            <span className="text-slate-700">•</span>
+            <span className="text-slate-400">•</span>
 
             <span>{t("landing.same-tools")}</span>
 
-            <span className="text-slate-700">•</span>
+            <span className="text-slate-400">•</span>
 
             <span>{t("landing.same-runtime")}</span>
 
-            <span className="text-slate-700">•</span>
+            <span className="text-slate-400">•</span>
 
             <span className="text-blue-300">
               {t("landing.different-provider")}
@@ -493,7 +493,7 @@ function Pricing() {
                 </span>
               </div>
 
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-slate-400">
                 {t("landing.free-sandbox-monthly-cap")}
               </p>
 
@@ -524,7 +524,7 @@ function Pricing() {
               </div>
 
               <div className="mt-7 border-t border-white/10 pt-5">
-                <p className="text-sm leading-6 text-slate-500">
+                <p className="text-sm leading-6 text-slate-400">
                   {t("landing.no-credit-card-required")}
                 </p>
               </div>
@@ -542,7 +542,7 @@ function Pricing() {
           {/* Production */}
           <article className="rounded-2xl border border-white/10 bg-slate-900/40 p-8 text-left sm:p-9">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {t("landing.production-2")}
               </p>
 
@@ -554,7 +554,7 @@ function Pricing() {
             </p>
 
             <div className="mt-8 rounded-xl border border-white/10 bg-white/[0.02] p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                 {t("landing.production-plans")}
               </p>
 
@@ -580,13 +580,13 @@ function Pricing() {
               {t("landing.build-once")}
             </span>
 
-            <span className="hidden text-slate-700 sm:inline">•</span>
+            <span className="hidden text-slate-400 sm:inline">•</span>
 
             <span className="text-sm text-slate-400">
               {t("landing.test-in-the-sandbox")}
             </span>
 
-            <span className="hidden text-slate-700 sm:inline">•</span>
+            <span className="hidden text-slate-400 sm:inline">•</span>
 
             <span className="text-sm text-slate-400">
               {t("landing.take-your-agent-to-production")}
@@ -627,7 +627,7 @@ function FinalCTA() {
             </a>
           </div>
 
-          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600">
+          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
             {t("landing.free-sandbox-strip")}
           </p>
         </div>

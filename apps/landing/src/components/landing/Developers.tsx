@@ -241,7 +241,7 @@ export default function Developers() {
                       'mt-5 text-xs font-semibold transition-colors',
                       active
                         ? 'text-blue-300'
-                        : 'text-slate-600 group-hover:text-slate-400',
+                        : 'text-slate-400 group-hover:text-slate-200',
                     ].join(' ')}
                   >
                     {active ? 'Selected →' : 'Explore →'}
@@ -249,7 +249,7 @@ export default function Developers() {
                 )}
 
                 {isRoadmap && (
-                  <div className="mt-5 text-[11px] uppercase tracking-[0.12em] text-slate-600">
+                  <div className="mt-5 text-[11px] uppercase tracking-[0.12em] text-slate-400">
                     {t("landing.developers.coming-in-the-developer-platform")}
                   </div>
                 )}
@@ -294,7 +294,7 @@ export default function Developers() {
           {/* Panel header */}
           <div className="flex flex-col justify-between gap-3 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.16em] text-slate-600">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-slate-400">
                 {t("landing.developers.selected-capability")}
               </p>
 
@@ -306,7 +306,7 @@ export default function Developers() {
             <div className="flex items-center gap-3">
               <StateBadge state={selectedItem.state} />
 
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-400">
                 {selectedExample.language}
               </span>
             </div>
@@ -324,7 +324,7 @@ export default function Developers() {
                 {t(selectedExample.descriptionKey)}
               </p>
 
-              <div className="mt-6 space-y-3 text-sm text-slate-500">
+              <div className="mt-6 space-y-3 text-sm text-slate-400">
                 {selectedExample.highlights.map((h, i) => (
                   <div key={h} className="flex items-center gap-3">
                     <span
@@ -345,10 +345,10 @@ export default function Developers() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
                   </div>
-                  <span className="text-xs text-slate-600">{t("landing.developers.example")}</span>
+                  <span className="text-xs text-slate-400">{t("landing.developers.example")}</span>
                 </div>
 
-                <span className="font-mono text-[10px] text-slate-600">
+                <span className="font-mono text-[10px] text-slate-400">
                   {selectedExample.language}
                 </span>
               </div>

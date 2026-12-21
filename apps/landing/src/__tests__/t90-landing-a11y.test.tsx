@@ -231,3 +231,27 @@ describe('F5 · estado active', () => {
   });
 });
 
+
+
+describe('F2 · contraste del texto chico', () => {
+  it('6 · el StateBadge no usa text-slate-500 ni text-slate-600', () => {
+    for (const locale of LOCALES) {
+      const { container, unmount } = renderWithI18n(<LandingV2 />, locale);
+      const badges = Array.from(container.querySelectorAll<HTMLElement>('span')).filter((el) =>
+        ['available', 'preview', 'roadmap'].some((state) => {
+          const text = (el.textContent ?? '').trim().toLowerCase();
+          return text === CATALOG[locale][`landing.developers.state.${state}`].toLowerCase();
+        }),
+      );
+      expect(badges.length, `${locale}: badges`).toBeGreaterThanOrEqual(5);
+
+      for (const badge of badges) {
+        const classes = classesOf(badge).join(' ');
+        expect(classes, `${locale}: ${badge.textContent}`).not.toContain('text-slate-500');
+        expect(classes, `${locale}: ${badge.textContent}`).not.toContain('text-slate-600');
+      }
+      unmount();
+    }
+  });
+});
+
