@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
 
 /**
  * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
@@ -184,8 +185,8 @@ function ExecutionTrace({
                     aria-pressed={active}
                     className={[
                       'group relative flex w-full items-start gap-4 rounded-xl p-3 text-left',
-                      'transition-all duration-200',
-                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50',
+                      `${MOTION} duration-200`,
+                      FOCUS_RING,
                       active ? 'bg-blue-400/[0.07]' : 'hover:bg-white/[0.025]',
                     ].join(' ')}
                   >

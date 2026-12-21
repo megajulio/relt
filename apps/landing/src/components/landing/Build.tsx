@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
 
 /**
  * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
@@ -127,8 +128,11 @@ const categoryStyles = {
   },
 } as const;
 
-const TREE_FOCUS =
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020817]';
+/**
+ * ORDEN-90 · F1 — el foco del árbol sale de la definición única de `focus.ts`
+ * (antes era un `focus:outline-none` con un `ring` parcial).
+ */
+const TREE_FOCUS = FOCUS_RING;
 
 function ArchitectureTree({
   selectedKey,
@@ -181,7 +185,7 @@ function ArchitectureTree({
                   type="button"
                   onClick={() => onSelect(item.key)}
                   className={[
-                    'block w-full rounded-md px-2 py-1 text-left transition-all duration-200',
+                    'block w-full rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
                     TREE_FOCUS,
                     active
                       ? 'bg-blue-400/10 text-blue-300'
@@ -215,7 +219,7 @@ function ArchitectureTree({
             type="button"
             onClick={() => onSelect('tools')}
             className={[
-              'mt-3 block w-full rounded-md px-2 py-1 text-left transition-all duration-200',
+              'mt-3 block w-full rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
               TREE_FOCUS,
               selectedKey === 'tools'
                 ? 'bg-violet-400/10 text-violet-300'
@@ -246,7 +250,7 @@ function ArchitectureTree({
             type="button"
             onClick={() => onSelect('policies')}
             className={[
-              'mt-3 block w-full rounded-md px-2 py-1 text-left transition-all duration-200',
+              'mt-3 block w-full rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
               TREE_FOCUS,
               selectedKey === 'policies'
                 ? 'bg-amber-400/10 text-amber-300'
@@ -270,7 +274,7 @@ function ArchitectureTree({
             type="button"
             onClick={() => onSelect('execution')}
             className={[
-              'group flex w-full items-center gap-2 rounded-md px-2 py-1 text-left transition-all duration-200',
+              'group flex w-full items-center gap-2 rounded-md px-2 py-1 text-left ' + MOTION + ' duration-200',
               TREE_FOCUS,
               selectedKey === 'execution'
                 ? 'bg-blue-400/10 text-blue-200'
@@ -339,8 +343,8 @@ function CapabilityCard({
       aria-pressed={active}
       className={[
         'group relative rounded-2xl border p-5 text-left',
-        'transition-all duration-300',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#020817]',
+        MOTION,
+        FOCUS_RING,
         active
           ? `${styles.activeBorder} ${styles.activeBackground} -translate-y-1`
           : 'border-white/10 bg-slate-900/60 hover:-translate-y-1 hover:border-white/15 hover:bg-slate-900',

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useT } from '@/i18n/provider';
 import { StateBadge, type DeveloperState } from './StateBadge';
+import { FOCUS_RING, MOTION } from './focus';
 
 type DeveloperItem = {
   /** Identificador estable (clave de `developerExamples`); no se muestra. */
@@ -214,8 +215,8 @@ export default function Developers() {
                 aria-pressed={active}
                 className={[
                   'group rounded-2xl border p-6 text-left',
-                  'transition-all duration-300',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50',
+                  `${MOTION} duration-300`,
+                  FOCUS_RING,
                   isRoadmap
                     ? 'cursor-default border-white/10 bg-slate-900/40 opacity-80'
                     : active
@@ -345,17 +346,18 @@ export default function Developers() {
         <div className="mt-6">
           <a
             href="#developers"
-            className="
+            className={`
               inline-flex
               items-center
               gap-2
               text-sm
               font-semibold
               text-blue-300
-              transition-colors
+              ${MOTION}
               duration-200
               hover:text-blue-200
-            "
+              ${FOCUS_RING}
+            `}
           >
             {t("landing.developers.explore-the-api")}
             <span aria-hidden="true">→</span>

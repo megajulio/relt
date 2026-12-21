@@ -8,13 +8,22 @@ import Developers from './Developers';
 import { StateBadge } from './StateBadge';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
+
+/**
+ * ORDEN-90 · F1 — el selector de idioma es un componente **compartido** (lo usa
+ * también `/dashboard`), así que no se toca: el outline entra desde aquí con una
+ * variante arbitraria sobre sus `<button>`, dentro de los archivos permitidos.
+ */
+const SWITCHER_FOCUS =
+  '[&_button:focus-visible]:outline [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-blue-400 [&_button]:transition-[color,background-color,border-color]';
 
 function Nav() {
   const t = useT();
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 lg:px-10">
-        <Link href="/" className="text-2xl font-bold tracking-tight text-white">
+        <Link href="/" className={`text-2xl font-bold tracking-tight text-white ${MOTION} ${FOCUS_RING}`}>
           <img
   src="/images/relt-logo.png"
   alt={t("landing.relt-logo")}
@@ -26,18 +35,18 @@ function Nav() {
         </Link>
 
         <nav className="hidden items-center gap-15 text-sm text-slate-20 md:flex">
-          <a href="#product" className="transition hover:text-white">{t("landing.product")}</a>
-          <a href="#agents" className="transition hover:text-white">{t("landing.agents")}</a>
-          <a href="#developers" className="transition hover:text-white">{t("landing.developers")}</a>
-          <a href="#pricing" className="transition hover:text-white">{t("landing.pricing")}</a>
-          <a href="/login" className="transition hover:text-white">{t("landing.login")}</a>
+          <a href="#product" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.product")}</a>
+          <a href="#agents" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.agents")}</a>
+          <a href="#developers" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.developers")}</a>
+          <a href="#pricing" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.pricing")}</a>
+          <a href="/login" className={`${MOTION} hover:text-white ${FOCUS_RING}`}>{t("landing.login")}</a>
         </nav>
 
         <div className="flex items-center gap-4">
-          <LanguageSwitcher />
+          <LanguageSwitcher className={SWITCHER_FOCUS} />
           <a
             href="/register"
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
+            className={`rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
           >
             {t("landing.start-free")}
           </a>
@@ -76,14 +85,14 @@ function Hero() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="/register"
-                className="rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
+                className={`rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-blue-600/20 ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
               >
                 {t("landing.start-free")}
               </a>
 
               <a
                 href="#demo"
-                className="rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/5"
+                className={`rounded-lg border border-white/15 px-7 py-3.5 font-semibold text-slate-200 ${MOTION} hover:border-white/30 hover:bg-white/5 ${FOCUS_RING}`}
               >
                 {t("landing.see-it-in-action")}
               </a>
@@ -268,17 +277,18 @@ function Hero() {
             <div className="mt-6">
               <a
                 href="/dashboard/sandbox"
-                className="
+                className={`
                   inline-flex
                   items-center
                   gap-2
                   text-sm
                   font-semibold
                   text-blue-300
-                  transition-colors
+                  ${MOTION}
                   duration-200
                   hover:text-blue-200
-                "
+                  ${FOCUS_RING}
+                `}
               >
                 {t("landing.start-in-sandbox")}
                 <span
@@ -521,7 +531,7 @@ function Pricing() {
 
               <a
                 href="/register"
-                className="mt-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-500"
+                className={`mt-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
               >
                 {t("landing.start-free")}
                 <span aria-hidden="true">→</span>
@@ -555,7 +565,7 @@ function Pricing() {
 
             <a
               href="#product"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 transition-colors hover:text-blue-200"
+              className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 ${MOTION} hover:text-blue-200 ${FOCUS_RING}`}
             >
               {t("landing.see-how-it-works")}
               <span aria-hidden="true">→</span>
@@ -610,7 +620,7 @@ function FinalCTA() {
           <div className="mt-10">
             <a
               href="/register"
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white transition hover:bg-blue-500"
+              className={`inline-flex items-center gap-2 rounded-lg bg-blue-600 px-7 py-3.5 font-semibold text-white ${MOTION} hover:bg-blue-500 ${FOCUS_RING}`}
             >
               {t("landing.start-free")}
               <span aria-hidden="true">→</span>

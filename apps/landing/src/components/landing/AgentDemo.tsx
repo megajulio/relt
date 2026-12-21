@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
 
 /**
  * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
@@ -412,7 +413,7 @@ export default function AgentDemo() {
               setStep(0);
               setReplayKey((k) => k + 1);
             }}
-            className="mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:bg-blue-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-400"
+            className={`mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 ${MOTION} hover:bg-blue-500/20 ${FOCUS_RING}`}
           >
             {t("landing.demo.play-again")}
           </button>
