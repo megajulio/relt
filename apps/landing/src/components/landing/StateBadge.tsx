@@ -12,7 +12,7 @@ export type DeveloperState = 'Available' | 'Preview' | 'Roadmap';
 const STATE_STYLES: Record<DeveloperState, string> = {
   Available: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
   Preview: 'border-blue-400/20 bg-blue-400/10 text-blue-300',
-  Roadmap: 'border-white/10 bg-white/[0.02] text-slate-500',
+  Roadmap: 'border-white/10 bg-white/[0.02] text-slate-400',
 };
 
 export function StateBadge({ state }: { state: DeveloperState }) {
