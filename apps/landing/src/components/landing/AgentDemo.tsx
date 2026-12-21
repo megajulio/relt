@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
 
 /**
  * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
@@ -138,17 +139,17 @@ function WhatsAppPanel({ done }: { done: boolean }) {
             </div>
           </div>
         </div>
-        <span className="text-[11px] text-slate-500">{t("landing.demo.now")}</span>
+        <span className="text-[11px] text-slate-400">{t("landing.demo.now")}</span>
       </div>
 
       {/* Viewport de chat: altura fija, anclado abajo como un chat real */}
       <div className="relative min-h-[268px] flex-1 overflow-hidden bg-[#0b141a] px-4 py-3">
 
         <div className="flex h-full flex-col gap-2">
-          <span className="self-center rounded-full bg-slate-900/70 px-2.5 py-0.5 text-[10px] text-slate-500">{t("landing.demo.today")}</span>
+          <span className="self-center rounded-full bg-slate-900/70 px-2.5 py-0.5 text-[10px] text-slate-400">{t("landing.demo.today")}</span>
           <div className="w-fit max-w-[85%] rounded-xl rounded-tl-sm bg-[#1f2c33] px-3.5 py-2.5">
-            <p className="text-sm leading-6 text-slate-100">{t("landing.demo.necesito-30-camisetas-blancas")}</p>
-            <div className="mt-0.5 text-right text-[10px] text-slate-500">10:24</div>
+            <p className="text-sm leading-6 text-slate-100">{t("landing.demo.customer-message")}</p>
+            <div className="mt-0.5 text-right text-[10px] text-slate-400">10:24</div>
           </div>
 
           {!done && (
@@ -195,10 +196,10 @@ function WhatsAppPanel({ done }: { done: boolean }) {
           <WhatsAppIcon className="h-4 w-4" />
         </span>
         <div className="flex flex-1 items-center justify-between rounded-full bg-slate-950/80 px-4 py-2">
-          <span className="truncate whitespace-nowrap text-xs text-slate-500">{t("landing.demo.type-a-message")}</span>
+          <span className="truncate whitespace-nowrap text-xs text-slate-400">{t("landing.demo.type-a-message")}</span>
           <svg
             viewBox="0 0 24 24"
-            className="h-4 w-4 text-slate-500"
+            className="h-4 w-4 text-slate-400"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.7"
@@ -290,7 +291,7 @@ export default function AgentDemo() {
           <span className="h-3 w-3 rounded-full bg-amber-400" aria-hidden="true" />
           <span className="h-3 w-3 rounded-full bg-emerald-400" aria-hidden="true" />
           <h2 id="agent-demo-title" className="ml-3 text-xs font-semibold tracking-wide text-slate-300 sm:text-sm">
-            {t("landing.demo.real-agent-demo")}
+            {t("landing.demo.example-run")}
           </h2>
         </div>
         <div
@@ -304,7 +305,7 @@ export default function AgentDemo() {
             className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${done ? 'bg-emerald-300' : 'animate-pulse bg-blue-300'}`}
             aria-hidden="true"
           />
-          {done ? 'Completed' : 'Live'}
+          {done ? t('landing.demo.state.completed') : t('landing.demo.state.example')}
         </div>
       </header>
 
@@ -322,7 +323,7 @@ export default function AgentDemo() {
                   : 'border-blue-400/20 bg-blue-400/10 text-blue-300'
               }`}
             >
-              {done ? 'Completed' : 'Running'}
+              {done ? t('landing.demo.state.completed') : t('landing.demo.state.running')}
             </span>
           </div>
 
@@ -343,7 +344,7 @@ export default function AgentDemo() {
                         ? 'border-emerald-400/40 bg-emerald-400/15 text-emerald-300'
                         : state === 'active'
                           ? 'animate-pulse-blue border-blue-400/50 bg-blue-500/20 text-blue-200'
-                          : 'border-white/15 bg-slate-900 text-slate-500'
+                          : 'border-white/15 bg-slate-900 text-slate-400'
                     }`}
                     aria-hidden="true"
                   >
@@ -358,13 +359,13 @@ export default function AgentDemo() {
                       >
                         {t(s.titleKey)}
                       </span>
-                      <span className={`shrink-0 text-[11px] transition-colors duration-300 ${state === 'pending' ? 'text-slate-600' : 'text-slate-500'}`}>
+                      <span className={`shrink-0 text-[11px] transition-colors duration-300 ${state === 'pending' ? 'text-slate-400' : 'text-slate-300'}`}>
                         {state === 'pending' ? '—' : '10:24'}
                       </span>
                     </div>
                     <p
                       className={`mt-0.5 truncate font-mono text-[11px] transition-colors duration-300 ${
-                        state === 'active' ? 'text-blue-300' : state === 'done' ? 'text-slate-500' : 'text-slate-600'
+                        state === 'active' ? 'text-blue-300' : state === 'done' ? 'text-slate-300' : 'text-slate-400'
                       }`}
                     >
                       <AgentIdentifier text={s.detail} />
@@ -387,7 +388,7 @@ export default function AgentDemo() {
                   : 'border-blue-400/30 bg-blue-400/10 text-blue-300'
               }`}
             >
-              {done ? 'COMPLETED' : 'ACTIVE'}
+              {done ? t('landing.demo.state.completed') : t('landing.demo.state.active')}
             </span>
           </div>
 
@@ -395,7 +396,11 @@ export default function AgentDemo() {
             <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
               <span className="truncate font-semibold text-blue-300"><AgentIdentifier text={current.tool} /></span>
               <span className={`shrink-0 transition-colors duration-300 ${done ? 'text-emerald-300' : 'text-blue-300'}`}>
-                {done ? '✓ SUCCESS' : '● RUNNING'}
+                {done ? (
+                  <>✓ {t('landing.demo.state.success')}</>
+                ) : (
+                  <>● {t('landing.demo.state.running')}</>
+                )}
               </span>
             </div>
             <pre className="h-36 overflow-hidden whitespace-pre"><AgentIdentifier text={current.code} /></pre>
@@ -408,25 +413,25 @@ export default function AgentDemo() {
               setStep(0);
               setReplayKey((k) => k + 1);
             }}
-            className="mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 transition hover:bg-blue-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-400"
+            className={`mt-5 w-full rounded-xl border border-blue-400/30 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-200 ${MOTION} hover:bg-blue-500/20 active:bg-blue-500/30 ${FOCUS_RING}`}
           >
-            {t("landing.demo.replay-execution")}
+            {t("landing.demo.play-again")}
           </button>
         </section>
       </div>
 
       <footer aria-label={t("landing.demo.execution-trace-summary")} className="relative border-t border-white/10 bg-black/20 px-5 py-4 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-y-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-y-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400 sm:text-xs">
           {TRACE.map((trace, i) => {
             const lit = step >= trace.threshold;
             return (
               <div key={trace.labelKey} className="flex items-center gap-2">
-                <div className={`flex items-center gap-2 transition-colors duration-300 ${lit ? 'text-slate-300' : 'text-slate-600'}`}>
-                  <span className={lit ? trace.color : 'text-slate-600'} aria-hidden="true">
+                <div className={`flex items-center gap-2 transition-colors duration-300 ${lit ? 'text-slate-300' : 'text-slate-400'}`}>
+                  <span className={lit ? trace.color : 'text-slate-400'} aria-hidden="true">
                     {lit ? trace.lit : '○'}
                   </span>
                   <span>{t(trace.labelKey)}</span>
-                  <small className="inline-block w-14 font-mono normal-case text-slate-500">{lit ? '10:24' : 'pending'}</small>
+                  <small className="inline-block w-14 font-mono normal-case text-slate-400">{lit ? '10:24' : t('landing.demo.state.pending')}</small>
                 </div>
                 {i < TRACE.length - 1 && <span className="hidden text-blue-400 sm:inline">→</span>}
               </div>
@@ -434,6 +439,10 @@ export default function AgentDemo() {
           })}
         </div>
       </footer>
+
+      <p className="relative px-5 pb-4 pt-3 text-[10px] text-slate-400 sm:px-6">
+        {t('landing.demo.illustrative-values')}
+      </p>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useT } from '@/i18n/provider';
+import { FOCUS_RING, MOTION } from './focus';
 
 /**
  * Orden #88 · A6: el «@» va en su propio nodo para que Cloudflare Email
@@ -26,7 +27,10 @@ type ExecutionStep = {
   kind: string;
   /** Claves del catálogo (se resuelven con `t()` en el render). */
   labelKey: string;
-  value: string;
+  /** Clave del catálogo cuando el valor es texto de interfaz (D4). */
+  valueKey?: string;
+  /** Valor literal: dato de ejemplo con forma de código (no se traduce). */
+  value?: string;
   meta: string;
   detailKey: string;
   facts: { k: string; v: string }[];
@@ -37,7 +41,7 @@ const executionSteps: ExecutionStep[] = [
     id: 'message',
     kind: 'Message',
     labelKey: 'landing.observe.message.label',
-    value: 'Necesito 30 camisetas blancas.',
+    valueKey: 'landing.demo.customer-message',
     meta: '10:24',
     detailKey: 'landing.observe.message.detail',
     facts: [
@@ -135,6 +139,8 @@ function ExecutionTrace({
   onSelect: (id: string) => void;
 }) {
   const t = useT();
+  const valueOf = (step: ExecutionStep) =>
+    step.valueKey ? t(step.valueKey) : step.value ?? '';
   const selectedStep =
     executionSteps.find((step) => step.id === selectedId) ??
     executionSteps[0];
@@ -179,8 +185,8 @@ function ExecutionTrace({
                     aria-pressed={active}
                     className={[
                       'group relative flex w-full items-start gap-4 rounded-xl p-3 text-left',
-                      'transition-all duration-200',
-                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50',
+                      `${MOTION} duration-200`,
+                      FOCUS_RING,
                       active ? 'bg-blue-400/[0.07]' : 'hover:bg-white/[0.025]',
                     ].join(' ')}
                   >
@@ -218,7 +224,7 @@ function ExecutionTrace({
                           {t(step.labelKey)}
                         </span>
 
-                        <span className="font-mono text-[10px] text-slate-600">
+                        <span className="font-mono text-[10px] text-slate-400">
                           {step.meta}
                         </span>
                       </span>
@@ -226,10 +232,10 @@ function ExecutionTrace({
                       <span
                         className={[
                           'mt-1 block font-mono text-xs',
-                          active ? 'text-blue-300' : 'text-slate-500',
+                          active ? 'text-blue-300' : 'text-slate-400',
                         ].join(' ')}
                       >
-                        <AgentIdentifier text={step.value} />
+                        <AgentIdentifier text={valueOf(step)} />
                       </span>
                     </span>
                   </button>
@@ -244,14 +250,14 @@ function ExecutionTrace({
             <div>
               <p
                 className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${
-                  kindColor[selectedStep.kind] ?? 'text-slate-600'
+                  kindColor[selectedStep.kind] ?? 'text-slate-400'
                 }`}
               >
                 {t(selectedStep.labelKey)}
               </p>
 
               <h3 className="mt-2 break-words font-mono text-lg font-semibold text-white">
-                <AgentIdentifier text={selectedStep.value} />
+                <AgentIdentifier text={valueOf(selectedStep)} />
               </h3>
             </div>
 
@@ -264,7 +270,7 @@ function ExecutionTrace({
             <div className="space-y-2">
               {selectedStep.facts.map((fact) => (
                 <div key={fact.k} className="flex items-center justify-between gap-4 text-xs">
-                  <span className="text-slate-600">{fact.k}</span>
+                  <span className="text-slate-400">{fact.k}</span>
                   <span className="text-right font-mono text-slate-300">{fact.v}</span>
                 </div>
               ))}
@@ -273,7 +279,7 @@ function ExecutionTrace({
 
           <p className="mt-5 text-sm leading-6 text-slate-400">{t(selectedStep.detailKey)}</p>
 
-          <div className="mt-6 flex items-center gap-2 text-xs text-slate-500">
+          <div className="mt-6 flex items-center gap-2 text-xs text-slate-400">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
             {t("landing.observe.traced-by-relt-agent-execution")}
           </div>
@@ -284,11 +290,11 @@ function ExecutionTrace({
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 font-mono text-[11px] uppercase tracking-[0.14em] sm:flex-nowrap">
           {executionSteps.map((step, index) => (
             <span key={step.id} className="flex items-center gap-3">
-              <span className={selectedId === step.id ? 'text-blue-300' : 'text-slate-600'}>
+              <span className={selectedId === step.id ? 'text-blue-300' : 'text-slate-400'}>
                 {t(step.labelKey)}
               </span>
 
-              {index < executionSteps.length - 1 && <span className="text-slate-700">→</span>}
+              {index < executionSteps.length - 1 && <span className="text-slate-400">→</span>}
             </span>
           ))}
         </div>
@@ -323,7 +329,7 @@ function MetricCard({
         motion-reduce:transition-none
       "
     >
-      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">
+      <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
         {label}
       </div>
 
